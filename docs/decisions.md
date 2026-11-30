@@ -19,6 +19,20 @@ tu veux nuancer.
 - Comment le vérifier : la tâche ou la mesure qui dira si le choix était bon.
 ```
 
+## D9 · Où placer le total dans le détail d'une enveloppe du mois ?
+
+- État : prise le 2026-12-01 : option A
+- Pourquoi maintenant : E18. Avec 24 opérations (Nourriture, novembre), « Total » et « Budget du
+  mois » sortent de la fenêtre, qui ne défile pas.
+- Option A, le total en tête : « Total » et « Budget du mois » sous le titre, la liste défile
+  dessous · la réponse se lit sans geste, quel que soit le nombre d'opérations · l'ordre de la
+  fenêtre change.
+- Option B, la fenêtre défile : rien ne bouge, il faut descendre jusqu'au total · aucun
+  changement d'aspect · le total reste caché tant qu'on ne défile pas.
+- Recommandation : A.
+- Comment le vérifier : Baptiste ouvre Nourriture de novembre dans Analyse et lit le total et le
+  budget sans défiler.
+
 ## D8 · Que montre le plan du mois quand de l'argent vient d'ailleurs que du salaire ?
 
 - État : prise le 2026-11-16 : option A
