@@ -112,6 +112,10 @@ l'écran :
   contredisent pour le lecteur.
 - [ ] **E17** (1) Totaux par jour des Opérations : signe affiché pour une sortie, absent pour une
   entrée (« −56,60 € », « 11,41 € »).
+- [ ] **E18** (3) Détail d'une enveloppe du mois (Analyse, `GlassAnalysis.kt` 258-273) : au-delà
+  d'une vingtaine d'opérations, la ligne « Total » et « Budget du mois » sortent de la fenêtre,
+  qui ne défile pas (`InfoSheet`, `Kit.kt` 127-146). Constat du 2026-12-01 (Nourriture,
+  novembre, 24 opérations) : ni total ni montant attendu visibles.
 - [ ] **L13** (2) Libellés avec « Carte 1567 » : vérifier que l'avis de Claude, qui annonce
   « aucun numéro », les retire bien avant l'envoi.
 
