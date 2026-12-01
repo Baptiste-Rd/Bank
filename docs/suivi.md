@@ -151,7 +151,21 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : `planParts` de l'écran (calcul dans le domaine) ; « dont enveloppes du quotidien »
      du détail du reste du mois ; « dont X à répartir » de la carte du plan. Ajouté : une ligne signée sous « Au quotidien » (D8, nuance).
    - Hors du lot : E14 à E17, L13, L1 à L9 ; le calcul du « par jour » ne change pas.
-3. Ensuite, dans l'ordre du backlog : F2 (clé de signature hors du dépôt), puis F3.
+3. Lot N1 (nettoyage, avec E18), imposé par la règle des cinq restes. Fiche validée par Baptiste
+   le 1er décembre, en cours sur `feature/lot-n1` :
+   - Preuve : E18, total et budget du mois hors de la fenêtre de détail (24 opérations, Nourriture,
+     novembre), qui ne défile pas ; huit restes connus pour cinq au plus.
+   - Tâches : T3 (E18), T4 (plan du mois).
+   - Critère : les fenêtres d'info défilent ; « Total » et « Budget du mois » en tête du détail
+     (D9), capture avec plus de vingt opérations ; démo avec un ajout hors salaire fait par les
+     fonctions de l'app, ligne des mouvements capturée ; capture de Budget à 200 % ; TalkBack lit
+     le montant d'une ligne du plan avant son détail.
+   - Recette : Analyse, Nourriture de novembre : total et budget lus sans défiler, la liste défile.
+   - Restes : chacun corrigé s'il est petit, sinon passé au backlog ; aucun abandon sans Baptiste.
+   - Retiré : la ligne « Total » en bas de la fenêtre (elle remonte) ; la note « Budget du mois »
+     sous la liste (elle devient une ligne en tête).
+   - Hors du lot : le reste du backlog.
+4. Ensuite, dans l'ordre du backlog : F2 (clé de signature hors du dépôt), puis F3.
 
 Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog.md`.
 
