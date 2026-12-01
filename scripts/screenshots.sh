@@ -201,6 +201,8 @@ shot_budget glass-texte-200-depenses --es tab OPERATIONS
 shot_budget glass-texte-200-epargne --es tab SAVINGS
 shot_budget glass-texte-200-budget --es tab BUDGET
 shot_budget glass-texte-200-detail-enveloppe --es tab OPERATIONS --ei monthsBack 1 --es detail Courses
+shot_budget glass-texte-200-budget-repartition --es tab BUDGET --ez info true
+shot_budget glass-texte-200-reste-detail --es tab HOME --ez info true
 shot_budget glass-texte-200-reglages --es tab HOME --es sheet SETTINGS
 shot_budget glass-texte-200-sauvegarder --es tab HOME --es dialog BACKUP
 shot_budget glass-texte-200-restaurer --es tab HOME --es dialog RESTORE

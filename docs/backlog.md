@@ -33,7 +33,9 @@ Sévérité : 4 perte de données ou blocage · 3 gêne majeure sur une tâche �
   pas ce reste si elle va au quotidien.
 - [ ] **L2** (3) « Aujourd'hui » affiché. Décision D3 prise : option A. *Réussi quand :* I4 a son
   test ; le Résumé montre ce qui reste aujourd'hui, achats du jour déduits. *Recette :* saisir
-  une dépense de 10 €, voir le chiffre baisser de 10 €.
+  une dépense de 10 €, voir le chiffre baisser de 10 €. Constat du 2026-12-01 (relecture naïve du lot N1) : « Par jour 25 € » alors que le
+  détail du reste dit « ce reste divisé par les 31 jours » (665,93 / 31 = 21,48 €) ; le calcul
+  ne retire pas les dépenses du jour, la phrase ne le dit pas.
 - [ ] **L3** (3) Enveloppe parente avec son reste. *Réussi quand :* I7 a son test ; dans la démo,
   Sorties montre « Dépassé » dans Dépenses comme sur le Résumé.
 - [ ] **L4** (3) Reste d'une provision = argent réuni. *Réussi quand :* I6 a son test ; la fiche
@@ -145,4 +147,5 @@ que l'app soit aboutie. À la relecture mensuelle, une idée qui ne sert aucune 
 - 2026-11-09 · « Prévoir une dépense » · T5
 - 2026-11-10 · Connexion à la banque sans profil de développeur (D5 = A) · aucune tâche
 - 2026-11-15 · Enveloppe à 0 € pour observer un poste avant d'en fixer le montant : sans signal de dépassement, avec sa moyenne visible sur sa fiche (le formulaire la propose déjà) · T4
+- 2026-12-01 · Lignes des fenêtres d'explication lues d'un seul tenant par TalkBack (libellé et montant), comme les lignes du plan depuis le lot N1 · T3
 - 2026-12-01 · Épargne indexée sur ce qui reste au compte jusqu'à la clôture du mois : une part (pourcentage ou somme) de ce reste par enveloppe d'épargne, la portion mangée par un dépassement en rouge sur la barre, pour pousser à répartir ou annuler ; les enveloppes restent indexées le mois suivant. Contredit `produit.md` § 5 (épargne décidée en début de mois) ; recoupe la règle 5 et E16 · T5
