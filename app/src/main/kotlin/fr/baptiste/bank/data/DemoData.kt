@@ -109,14 +109,29 @@ object DemoData {
             repository.addManualExpense(Money.euros(400), month.atDay(5), "Échéance prêt", byName.getValue("Prêt"))
             repository.addManualExpense(Money(4200), month.atDay(10), "Abonnements", byName.getValue("Abonnements"))
             split.forEachIndexed { part, (name, share) ->
-                repository.addManualExpense(
-                    Money((total * share).toLong()),
-                    month.atDay(5 + part * 7),
-                    if (name == "Courses") "Supermarché" else name,
-                    byName.getValue(name),
-                )
+                val amount = (total * share).toLong()
+                if (index == 0 && name == "Courses") {
+                    // Le mois dernier, les courses en vingt-deux passages : le détail du mois a plus
+                    // d'opérations que la fenêtre n'en montre d'un coup (E18). Même total qu'en une fois.
+                    val visits = 22
+                    (0 until visits).forEach { visit ->
+                        val cents = amount / visits + if (visit < amount % visits) 1 else 0
+                        repository.addManualExpense(Money(cents), month.atDay(1 + visit * 27 / visits), "Supermarché", byName.getValue(name))
+                    }
+                } else {
+                    repository.addManualExpense(
+                        Money(amount),
+                        month.atDay(5 + part * 7),
+                        if (name == "Courses") "Supermarché" else name,
+                        byName.getValue(name),
+                    )
+                }
             }
         }
+
+        // Sorties dépasse : 50 € y sont ajoutés depuis « Disponible sur le compte », comme le ferait
+        // « Ajouter de l'argent ». Le plan du mois le dit sous « Au quotidien » (D8).
+        repository.addReserveTransfer(byName.getValue("Sorties").id, Money.euros(50), reason = null, date = today)
 
         // Opérations « reçues de la banque », passées par le vrai chemin d'import :
         // la boulangerie du jour est rapprochée de la saisie manuelle (même montant, même date)

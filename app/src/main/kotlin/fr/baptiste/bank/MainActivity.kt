@@ -173,6 +173,8 @@ class MainActivity : ComponentActivity() {
                     initialSpendingView,
                     initialSheet,
                     initialExpand = intent.getStringExtra("expand"),
+                    initialDetail = intent.getStringExtra("detail"),
+                    initialInfo = intent.getBooleanExtra("info", false),
                     initialMoveEnvelopeId = intent.getLongExtra("moveEnvelope", -1L).takeIf { it > 0 },
                 )
             }

@@ -1,5 +1,7 @@
 package fr.baptiste.bank.ui.glass
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -137,7 +139,12 @@ internal fun Chevron() {
 /** Ligne de légende : pastille de couleur, libellé, valeur ; un détail facultatif dessous. */
 @Composable
 internal fun LegendRow(color: Color, label: String, value: String, detail: String? = null, detailColor: Color? = null) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
+    // Une seule annonce pour la ligne, dans l'ordre du sens : le libellé, le montant, puis le détail.
+    val spoken = listOfNotNull(label, value, detail).joinToString(", ")
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(vertical = 4.dp).clearAndSetSemantics { contentDescription = spoken },
+    ) {
         Box(Modifier.size(10.dp).clip(CircleShape).background(color))
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             Text(label, style = MaterialTheme.typography.bodyMedium)

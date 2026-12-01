@@ -176,6 +176,11 @@ adb exec-out screencap -p > "$OUT/glass-epargne-comptes-suite.png"
 adb shell input swipe 540 1900 540 800 900
 sleep 2
 adb exec-out screencap -p > "$OUT/glass-budget-annee-suite.png"
+# Lot N1 : le détail d'une enveloppe chargée (22 opérations le mois dernier, total en tête) et les
+# deux fenêtres d'explication, avec la ligne des mouvements du mois.
+shot_budget glass-detail-enveloppe --es tab OPERATIONS --ei monthsBack 1 --es detail Courses
+shot_budget glass-budget-repartition --es tab BUDGET --ez info true
+shot_budget glass-reste-detail --es tab HOME --ez info true
 # Lot 8 : glisser une ligne de Budget, le panneau « Déplacer ». Pixel 7 (1080 x 2400) : Nourriture vers y = 1236.
 shot_budget glass-categories --es tab OPERATIONS
 shot_budget glass-budget-arbre --es tab BUDGET
@@ -194,6 +199,8 @@ sleep 2
 shot_budget glass-texte-200-resume --es tab HOME
 shot_budget glass-texte-200-depenses --es tab OPERATIONS
 shot_budget glass-texte-200-epargne --es tab SAVINGS
+shot_budget glass-texte-200-budget --es tab BUDGET
+shot_budget glass-texte-200-detail-enveloppe --es tab OPERATIONS --ei monthsBack 1 --es detail Courses
 shot_budget glass-texte-200-reglages --es tab HOME --es sheet SETTINGS
 shot_budget glass-texte-200-sauvegarder --es tab HOME --es dialog BACKUP
 shot_budget glass-texte-200-restaurer --es tab HOME --es dialog RESTORE

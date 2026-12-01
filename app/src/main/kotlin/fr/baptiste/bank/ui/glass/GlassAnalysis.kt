@@ -130,9 +130,21 @@ fun GlassAnalysisContent(
     board: fr.baptiste.bank.domain.budget.Dashboard? = null,
     groups: List<fr.baptiste.bank.domain.budget.GroupNode> = emptyList(),
     onOpenLine: (fr.baptiste.bank.domain.budget.EnvelopeLine) -> Unit = {},
+    /** Captures : le détail d'une enveloppe (par son nom) ouvert d'emblée sur un mois passé. */
+    initialDetail: String? = null,
 ) {
     val period = if (showYear) AnalysisPeriod.YEAR else AnalysisPeriod.MONTH
     var opened by remember { mutableStateOf<EnvelopeSpent?>(null) }
+    var detailShown by remember { mutableStateOf(false) }
+    LaunchedEffect(initialDetail, monthYear, month) {
+        if (initialDetail == null || detailShown) return@LaunchedEffect
+        val report = monthYear?.months?.firstOrNull { it.month == month } ?: return@LaunchedEffect
+        val found = (report.categories + report.categories.flatMap { it.descendants })
+            .flatMap { it.envelopes }
+            .firstOrNull { it.envelope.name == initialDetail } ?: return@LaunchedEffect
+        opened = found
+        detailShown = true
+    }
     var info by remember { mutableStateOf<MonthSpending?>(null) }
     var asking by remember { mutableStateOf<MonthSpending?>(null) }
     val review by remember(month) { monthReview(month) }.collectAsState(initial = null)
@@ -260,13 +272,16 @@ fun GlassAnalysisContent(
         val day = DateTimeFormatter.ofPattern("d MMM", Locale.FRANCE)
         InfoSheet(
             title = "${line.envelope.name} · ${monthName(month)}",
-            lines = operations.orEmpty().map { operation ->
+            // Le total et le budget d'abord, lisibles sans défiler ; les opérations dessous (D9).
+            lines = listOfNotNull(
+                InfoLine("Total", (if (line.spent != Money.ZERO) line.spent else Money(-operations.orEmpty().sumOf { it.amountCents })).formatted()),
+                line.budget.takeIf { it.isPositive }?.let { InfoLine("Budget du mois", it.formatted()) },
+            ) + operations.orEmpty().map { operation ->
                 InfoLine("${operation.date.format(day)} · ${operation.label}", Money(-operation.amountCents).formatted())
-            } + InfoLine("Total", (if (line.spent != Money.ZERO) line.spent else Money(-operations.orEmpty().sumOf { it.amountCents })).formatted()),
+            },
             note = when {
                 operations == null -> "Chargement…"
                 operations.isNullOrEmpty() -> "Aucune opération ce mois-ci."
-                line.budget.isPositive -> "Budget du mois : ${line.budget.formatted()}."
                 else -> null
             },
             onDismiss = { opened = null },

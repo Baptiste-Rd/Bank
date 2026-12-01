@@ -1,5 +1,7 @@
 package fr.baptiste.bank.ui.components
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
@@ -129,7 +131,11 @@ fun InfoSheet(
         title = { Text(title) },
         text = {
             BlurBehindWindow()
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // La fenêtre a une hauteur limitée : son contenu défile, rien ne passe sous le bas (E18).
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+            ) {
                 lines.forEach { line ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(line.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))

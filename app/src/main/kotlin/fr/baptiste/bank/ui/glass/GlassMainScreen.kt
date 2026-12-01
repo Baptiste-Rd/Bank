@@ -90,6 +90,10 @@ fun GlassMainScreen(
     initialSheet: String? = null,
     /** Captures : une catégorie dépliée, et le panneau Déplacer d'une enveloppe. */
     initialExpand: String? = null,
+    /** Captures : le détail d'une enveloppe ouvert dans Analyse (mois passé). */
+    initialDetail: String? = null,
+    /** Captures : la fenêtre d'explication de l'onglet ouvert (Résumé ou Budget). */
+    initialInfo: Boolean = false,
     initialMoveEnvelopeId: Long? = null,
 ) {
     val controller = rememberAppController(initialTab, initialDialog)
@@ -268,6 +272,7 @@ fun GlassMainScreen(
                         val recap by viewModel.previousMonthRecap.collectAsStateWithLifecycle()
                         GlassHomeContent(
                             dashboard = dashboard,
+                            initialInfo = initialInfo,
                             recap = recap,
                             onOpenRecap = { recap?.let { viewModel.selectMonth(it.month) } },
                             onDismissRecap = viewModel::dismissRecap,
@@ -303,6 +308,7 @@ fun GlassMainScreen(
                         // Budget est le prévisionnel : toujours le plan du mois en cours.
                         GlassBudgetContent(
                             dashboard = dashboard,
+                            initialInfo = initialInfo,
                             monthlyIncome = dashboard?.income,
                             archived = archived,
                             onEditIncome = { controller.dialog = OpenDialog.Income },
@@ -389,6 +395,7 @@ fun GlassMainScreen(
                             onSort = { spendingView = SpendingTabView.LIST },
                             envelopeOperations = viewModel::envelopeMonthOperations,
                             expandCategory = expandCategory,
+                            initialDetail = initialDetail,
                             board = monthDashboard,
                             groups = treeGroups,
                             onOpenLine = openEnvelope,

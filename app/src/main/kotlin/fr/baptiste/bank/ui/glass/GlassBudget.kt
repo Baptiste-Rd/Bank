@@ -125,9 +125,11 @@ fun GlassBudgetContent(
     onMoveGroup: (String) -> Unit = {},
     onDeleteGroup: (String) -> Unit = {},
     onDrop: (Long, fr.baptiste.bank.domain.model.TreeDrop) -> Unit = { _, _ -> },
+    /** Captures : « Comment le salaire est réparti » ouvert d'emblée. */
+    initialInfo: Boolean = false,
 ) {
     val listState = rememberTabListState()
-    var showInfo by remember { mutableStateOf(false) }
+    var showInfo by remember { mutableStateOf(initialInfo) }
     val plan = dashboard?.monthPlan()
     val parts = plan?.let(::planParts).orEmpty()
 

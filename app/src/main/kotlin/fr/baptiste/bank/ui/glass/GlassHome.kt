@@ -121,8 +121,10 @@ fun GlassHomeContent(
     recap: fr.baptiste.bank.data.MonthSavings? = null,
     onOpenRecap: () -> Unit = {},
     onDismissRecap: () -> Unit = {},
+    /** Captures : le détail du reste du mois ouvert d'emblée. */
+    initialInfo: Boolean = false,
 ) {
-    var showRest by rememberSaveable { mutableStateOf(false) }
+    var showRest by rememberSaveable { mutableStateOf(initialInfo) }
     if (showRest && dashboard != null) RestDetailSheet(dashboard, salary) { showRest = false }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
