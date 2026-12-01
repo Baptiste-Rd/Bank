@@ -15,6 +15,11 @@ Sévérité : 4 perte de données ou blocage · 3 gêne majeure sur une tâche �
   enveloppes, opérations, règles, objectifs et Historique ; un test sur l'appareil restaure une
   sauvegarde du schéma précédent. *Recette :* sauvegarder, désinstaller, réinstaller, restaurer,
   retrouver le même « Reste du mois ».
+- [ ] **F7** (2) Suites de F1, venues des restes du lot A (tri du lot N1) : pas de capture de
+  « Reprendre » (la démo n'a pas d'enveloppe arrêtée) ; « Annuler » une restauration n'est proposé
+  que dans le message qui la suit ; sur un nouveau téléphone, les opérations entre la sauvegarde et
+  le début du mois ne reviennent pas seules ; sans fin d'IBAN donnée par la banque, une reconnexion
+  sous un autre identifiant crée un second compte courant.
 - [ ] **F2** (3) Clé de signature hors du dépôt. Après F1. *Réussi quand :* la clé est un secret
   de la CI, `signing/` n'existe plus dans le dépôt, l'ancienne clé n'est plus acceptée.
   *Recette :* installer la nouvelle build, restaurer la sauvegarde.
@@ -98,7 +103,10 @@ Sévérité : 4 perte de données ou blocage · 3 gêne majeure sur une tâche �
 - [ ] **F5** (2) Aide de Claude : seulement après E11.
 - [ ] **M2** (2) Grille de `revue-ux` complétée (fait dans le fichier de l'agent ; à vérifier au
   premier lot qui touche l'interface).
-- [ ] **E13**, **F8** (1) Finitions : avec le lot qui touche le même écran.
+- [ ] **E13**, **F8** (1) Finitions : avec le lot qui touche le même écran. Ajoutés au tri du lot
+  N1 : espace vide sous les boutons de l'encart du bilan ; « mois-ci » avec un trait d'union espacé
+  dans « Ajouter de l'argent » (police) ; points gris de `glass-declasser` (couleur « Autres ») ;
+  couleurs de secours proches de certaines catégories (nom toujours écrit).
 
 Constats de l'audit du 2026-11-16 (captures du téléphone), à ranger dans le lot qui touche
 l'écran :
@@ -116,6 +124,15 @@ l'écran :
   d'une vingtaine d'opérations, la ligne « Total » et « Budget du mois » sortent de la fenêtre,
   qui ne défile pas (`InfoSheet`, `Kit.kt` 127-146). Constat du 2026-12-01 (Nourriture,
   novembre, 24 opérations) : ni total ni montant attendu visibles.
+- [ ] **L14** (2) Reportés du lot 8e (tri du lot N1) : un dépôt à côté de l'enfant d'un parent
+  arrêté entre dans le parent arrêté, affiché au même niveau ; « Retirer » d'une somme mise à part
+  vers À répartir ; le bilan d'un mois passé ne cite pas ses sommes mises à part ; la catégorie
+  héritée est cherchée dans la seule liste reçue (un enfant actif d'un parent arrêté retombe en
+  « Autres » dans l'export).
+- [ ] **M3** (1) Captures manquantes (tri du lot N1) : une ligne « modifié depuis » (Historique de
+  la démo vide), une catégorie dépliée à 0 € (sous le pli), l'arbre du formulaire ouvert, le trait
+  avant/après, le champ « Nouvelle catégorie », le message long d'une enveloppe posée dans une
+  enveloppe.
 - [ ] **L13** (2) Libellés avec « Carte 1567 » : vérifier que l'avis de Claude, qui annonce
   « aucun numéro », les retire bien avant l'envoi.
 

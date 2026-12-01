@@ -171,29 +171,15 @@ Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog
 
 ## Restes connus
 
-- Lot B1 : la ligne des mouvements sous « Au quotidien » n'a pas de capture (la démo n'a aucun
-  mouvement hors salaire), ni les deux fenêtres d'info ; Budget n'a pas de capture à 200 % ;
-  TalkBack lit le détail de cette ligne avant son montant (pas de sémantique fusionnée) ; une
-  puce d'épargne avec une prévision sous 10 € (centimes gardés) s'arrondit encore à l'euro ; la
-  somme des lignes du plan, arrondies une à une, peut s'écarter de 1 € du salaire affiché.
-
-- Lot A : pas de capture de « Reprendre » (la démo n'a pas d'enveloppe arrêtée) ; « Annuler » une
-  restauration n'est proposé que dans le message qui la suit ; sur un nouveau téléphone, les opérations entre la
-  sauvegarde et le début du mois ne reviennent pas seules ; si la banque ne donne pas la fin
-  d'IBAN, une reconnexion sous un autre identifiant crée encore un second compte courant.
-- Encart du bilan : espace vide sous ses boutons.
-- « mois-ci » s'affiche avec un trait d'union espacé dans « Ajouter de l'argent » (police).
-- Captures qui ne montrent pas encore le lot : une ligne « modifié depuis » (Historique de la démo
-  vide), une catégorie dépliée à 0 € (sous le pli), l'arbre du formulaire ouvert.
+- Lot B1 : une puce d'épargne avec une prévision sous 10 € (centimes gardés) s'arrondit encore à
+  l'euro ; la somme des lignes du plan, arrondies une à une, peut s'écarter de 1 € du salaire
+  affiché.
 - Rattrapages acceptés avant build-202 : gardent l'ancienne répartition (décision notée dans le doc).
-- Reportés du 8e : dépôt à côté de l'enfant d'un parent arrêté (il entre dans le parent arrêté,
-  affiché au même niveau) ; « Retirer » d'une somme mise à part vers À répartir ; bilan d'un mois
-  passé qui ne cite pas ses sommes mises à part ; points gris de `glass-declasser` (couleur
-  « Autres ») ; catégorie héritée cherchée dans la seule liste reçue (un enfant actif d'un parent
-  arrêté retombe en « Autres » dans l'export) ; captures manquantes : trait avant/après, champ
-  « Nouvelle catégorie », message long d'une enveloppe posée dans une enveloppe ; couleurs de
-  secours proches de certaines catégories (nom toujours écrit).
-- À étudier : « Prévoir une dépense » ; séance de test SUS sur la vraie app (quatre tâches).
+
+Tri du lot N1 (1er décembre) : les captures, la lecture vocale et la démo du lot B1 sont réglées
+dans le lot ; les restes du lot A sont devenus F7, ceux du 8e L14, les captures manquantes M3, les
+finitions sont jointes à E13 et F8 ; « Prévoir une dépense » était déjà dans « Idées », la séance
+de test SUS est M1. Rien n'a été abandonné.
 
 ## Liens
 
