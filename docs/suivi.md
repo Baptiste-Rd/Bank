@@ -179,7 +179,7 @@ Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog
 Tri du lot N1 (1er décembre) : les captures, la lecture vocale et la démo du lot B1 sont réglées
 dans le lot ; les restes du lot A sont devenus F7, ceux du 8e L14, les captures manquantes M3, les
 finitions sont jointes à E13 et F8 ; « Prévoir une dépense » était déjà dans « Idées », la séance
-de test SUS est M1. Rien n'a été abandonné.
+de test SUS (quatre tâches) est jointe à M1. Rien n'a été abandonné.
 
 ## Liens
 

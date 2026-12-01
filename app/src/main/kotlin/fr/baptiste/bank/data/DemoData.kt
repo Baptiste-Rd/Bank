@@ -129,9 +129,11 @@ object DemoData {
             }
         }
 
-        // Sorties dépasse : 50 € y sont ajoutés depuis « Disponible sur le compte », comme le ferait
-        // « Ajouter de l'argent ». Le plan du mois le dit sous « Au quotidien » (D8).
-        repository.addReserveTransfer(byName.getValue("Sorties").id, Money.euros(50), reason = null, date = today)
+        // Sorties dépasse : 30 € y sont ajoutés depuis « Disponible sur le compte », comme le ferait
+        // « Ajouter de l'argent ». Le plan du mois le dit sous « Au quotidien » (D8). Moins que le
+        // dépassement du concert du 1er (95 € pour 50 € propres), pour que Sorties reste dépassée
+        // dès le premier jour du mois.
+        repository.addReserveTransfer(byName.getValue("Sorties").id, Money.euros(30), reason = null, date = today)
 
         // Opérations « reçues de la banque », passées par le vrai chemin d'import :
         // la boulangerie du jour est rapprochée de la saisie manuelle (même montant, même date)

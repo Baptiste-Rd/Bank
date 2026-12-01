@@ -61,7 +61,7 @@ Sévérité : 4 perte de données ou blocage · 3 gêne majeure sur une tâche �
 
 - [ ] **M1** (3) Cinq personnes extérieures, tâches T1 à T6, sur la build du lot B
   (`docs/test-utilisateur.md`). Les résultats ferment, confirment ou abaissent les constats E1 à
-  E8, et ajoutent ici ce que trois testeurs ont rencontré.
+  E8, et ajoutent ici ce que trois testeurs ont rencontré. Avec la séance de test SUS sur la vraie app (quatre tâches), venue des restes (tri du lot N1).
 
 ## Lot C · Lisibilité
 
