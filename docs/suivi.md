@@ -9,9 +9,9 @@ compris. Ce qu'il reste à faire est dans `docs/backlog.md`, les décisions de p
 
 ## Où en est l'app
 
-- `main` = lot B1, commit `8a726aa`, release `build-266` (16 novembre 2026), en attente de la
-  recette de Baptiste. Base de données v20 (inchangée). CI verte : 263 tests du domaine,
-  `MoneyFormatTest` dans l'app ; relectures logique (deux tours), naïve et UX passées.
+- `main` = lot N1 (nettoyage, E18), 1er décembre 2026, en attente de la recette de Baptiste ;
+  le lot B1 (`build-266`) l'attend aussi. Base de données v20 (inchangée). CI verte : 263 tests
+  du domaine ; relectures logique (deux tours), naïve et UX passées.
 - Rien en attente de fusion : aucune branche `feature/...` n'a de contenu absent de `main`
   (vérifié le 11 novembre ; le seul commit propre à `feature/schema-v7`, les schémas publiés avec
   les captures, est déjà dans `screenshots.yml`). Leur suppression est demandée.
@@ -152,7 +152,7 @@ Suite (point de départ d'une nouvelle conversation) :
      du détail du reste du mois ; « dont X à répartir » de la carte du plan. Ajouté : une ligne signée sous « Au quotidien » (D8, nuance).
    - Hors du lot : E14 à E17, L13, L1 à L9 ; le calcul du « par jour » ne change pas.
 3. Lot N1 (nettoyage, avec E18), imposé par la règle des cinq restes. Fiche validée par Baptiste
-   le 1er décembre, en cours sur `feature/lot-n1` :
+   le 1er décembre, livré le jour même, en attente de sa recette (E18 reste ouvert jusque-là) :
    - Preuve : E18, total et budget du mois hors de la fenêtre de détail (24 opérations, Nourriture,
      novembre), qui ne défile pas ; huit restes connus pour cinq au plus.
    - Tâches : T3 (E18), T4 (plan du mois).
