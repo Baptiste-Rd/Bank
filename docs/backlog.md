@@ -15,14 +15,14 @@ Sévérité : 4 perte de données ou blocage · 3 gêne majeure sur une tâche �
   enveloppes, opérations, règles, objectifs et Historique ; un test sur l'appareil restaure une
   sauvegarde du schéma précédent. *Recette :* sauvegarder, désinstaller, réinstaller, restaurer,
   retrouver le même « Reste du mois ».
+- [ ] **F2** (3) Clé de signature hors du dépôt. Après F1. *Réussi quand :* la clé est un secret
+  de la CI, `signing/` n'existe plus dans le dépôt, l'ancienne clé n'est plus acceptée.
+  *Recette :* installer la nouvelle build, restaurer la sauvegarde.
 - [ ] **F7** (2) Suites de F1, venues des restes du lot A (tri du lot N1) : pas de capture de
   « Reprendre » (la démo n'a pas d'enveloppe arrêtée) ; « Annuler » une restauration n'est proposé
   que dans le message qui la suit ; sur un nouveau téléphone, les opérations entre la sauvegarde et
   le début du mois ne reviennent pas seules ; sans fin d'IBAN donnée par la banque, une reconnexion
   sous un autre identifiant crée un second compte courant.
-- [ ] **F2** (3) Clé de signature hors du dépôt. Après F1. *Réussi quand :* la clé est un secret
-  de la CI, `signing/` n'existe plus dans le dépôt, l'ancienne clé n'est plus acceptée.
-  *Recette :* installer la nouvelle build, restaurer la sauvegarde.
 - [ ] **F3** (2) Verrouillage facultatif. *Réussi quand :* un réglage demande l'empreinte à
   l'ouverture ; l'aperçu des apps récentes ne montre aucun montant.
 

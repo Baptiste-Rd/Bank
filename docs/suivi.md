@@ -165,7 +165,9 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : la ligne « Total » en bas de la fenêtre (elle remonte) ; la note « Budget du mois »
      sous la liste (elle devient une ligne en tête).
    - Hors du lot : le reste du backlog.
-4. Ensuite, dans l'ordre du backlog : F2 (clé de signature hors du dépôt), puis F3.
+4. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+   à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
+   après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 
 Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog.md`.
 
