@@ -39,11 +39,15 @@ fun suggestedDailyBudget(monthlyIncome: Money, envelopes: List<Envelope>): Money
  * @property allowance part du budget restant attribuée à aujourd'hui, avant les dépenses du jour.
  * @property spentToday dépenses quotidiennes déjà faites aujourd'hui.
  * @property remainingToday ce qu'il reste à dépenser aujourd'hui (négatif en cas de dépassement).
+ * @property tomorrowAllowance la part de chacun des jours suivants une fois les achats du jour
+ *   comptés : ce que devient la part du jour demain (« rattrapé demain », D3). Absente le dernier
+ *   jour du mois, qui n'a pas de lendemain.
  */
 data class DailyAllowance(
     val allowance: Money,
     val spentToday: Money,
     val remainingToday: Money,
+    val tomorrowAllowance: Money? = null,
 )
 
 /**
@@ -66,10 +70,16 @@ fun dailyAllowance(
     val month = Period.Month(YearMonth.from(today))
     val daysRemaining = month.daysRemainingFrom(today).toLong()
     val allowance = (monthlyDailyBudget - spentBeforeToday).divideFloor(daysRemaining)
+    val tomorrow = if (daysRemaining > 1) {
+        (monthlyDailyBudget - spentBeforeToday - spentToday).divideFloor(daysRemaining - 1)
+    } else {
+        null
+    }
     return DailyAllowance(
         allowance = allowance,
         spentToday = spentToday,
         remainingToday = allowance - spentToday,
+        tomorrowAllowance = tomorrow,
     )
 }
 

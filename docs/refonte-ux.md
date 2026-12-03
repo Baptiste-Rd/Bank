@@ -18,7 +18,7 @@ Onglets, dans l'ordre : **Résumé** (où j'en suis ce mois ?), **Budget** (où 
   (sheet de l'année : toucher un mois y mène). Glisser horizontalement change de mois. Budget
   (le plan) et Épargne restent sur le mois en cours ; le bilan d'un mois et le compte courant sont
   dans Résumé.
-- Résumé du mois en cours : deux grands chiffres (Reste du mois, Par jour) ; « N à trier » ; À surveiller (trois enveloppes au plus, celles qui
+- Résumé du mois en cours : deux grands chiffres (Reste du mois, Aujourd'hui avec « sur X € par jour » dessous ; négatif, en ambre avec « rattrapé demain : X € par jour », rien le dernier jour, D3) ; « N à trier » ; À surveiller (trois enveloppes au plus, celles qui
   dépassent ou vont dépasser ; les dépassées d'abord, puis par montant) ; Compte courant (et salaire reçu) et Autres comptes en deux lignes ;
   Dernières dépenses (trois) ; Rythme du mois (et, dessous, l'écart à la même date du mois précédent).
 - Résumé d'un mois terminé : ce qu'il a coûté, son bilan d'épargne, le chemin vers le détail.
@@ -217,7 +217,7 @@ Un chiffre affiché à plusieurs endroits vient d'une seule fonction du module `
 | Chiffre | Fonction | Où il s'affiche |
 | --- | --- | --- |
 | Tableau d'un mois (reste, épargne prévue, lignes d'enveloppes) | `dashboardAt` (`MonthBoard.kt`) : le salaire de ce mois-là, les enveloppes qui existaient alors (arrêtées depuis comprises), l'habitude des 12 mois d'avant | Accueil, Budget, Bilan, Épargne (mois par mois, depuis janvier) |
-| Reste du mois, par jour | `dailyAllowance` (`DailyBudget.kt`) | Accueil ; l'Épargne le reprend dans « Si tu dépenses X € par jour : Y € » |
+| Reste du mois, Aujourd'hui, part du jour, rattrapé demain | `dailyAllowance` (`DailyBudget.kt`) | Accueil ; l'Épargne le reprend dans « Si tu dépenses X € par jour : Y € » |
 | Épargne si l'on dépense exactement sa part du jour | `SavingsOutlook.atDailyAllowance` : l'épargne prévue sans la marge du quotidien | Épargne, sous l'épargne prévue |
 | Dépensé du mois | `countedSpendings` (`SpendingReport.kt`), via `monthPace`, `monthSpending` et `cumulativeByDay` | Accueil (rythme), Analyse (total du mois), Opérations (« Cumul du mois ») |
 | Budget d'une enveloppe dans Dépenses, « Dépassé » | `monthSpending` : la part du mois plus les ajouts, moins les retraits du mois (comme le disponible de Budget) | Dépenses › Enveloppes |

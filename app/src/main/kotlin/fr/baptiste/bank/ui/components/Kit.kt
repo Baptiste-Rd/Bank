@@ -1,5 +1,10 @@
 package fr.baptiste.bank.ui.components
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.imePadding
@@ -132,9 +137,27 @@ fun InfoSheet(
         text = {
             BlurBehindWindow()
             // La fenêtre a une hauteur limitée : son contenu défile, rien ne passe sous le bas (E18).
+            // Tant qu'il reste une suite, le bas s'estompe pour le dire (D3, nuance du lot L2).
+            val scroll = rememberScrollState()
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        if (scroll.canScrollForward) {
+                            val fade = 48.dp.toPx().coerceAtMost(size.height / 3)
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    colors = listOf(Color.Black, Color.Transparent),
+                                    startY = size.height - fade,
+                                    endY = size.height,
+                                ),
+                                blendMode = BlendMode.DstIn,
+                            )
+                        }
+                    }
+                    .verticalScroll(scroll),
             ) {
                 lines.forEach { line ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

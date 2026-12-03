@@ -239,46 +239,44 @@ private fun RecapCard(recap: fr.baptiste.bank.data.MonthSavings, onOpen: () -> U
 }
 
 @Composable
-private fun HeroFigure(label: String, value: String, negative: Boolean) {
-    Column {
+private fun HeroFigure(label: String, value: String, color: Color, detail: String? = null, modifier: Modifier = Modifier) {
+    Column(modifier) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.displaySmall, color = if (negative) BankTheme.status.over else MaterialTheme.colorScheme.onSurface, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.displaySmall, color = color, maxLines = 1)
+        if (detail != null) {
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
 /**
- * Deux grands chiffres côte à côte. La comparaison au mois précédent est dans « Rythme du mois » :
- * elle compte tout le dépensé (loyer compris), pas seulement le quotidien que mesure le reste.
+ * Deux grands chiffres côte à côte : le reste du mois et ce qui reste aujourd'hui (D3). La
+ * comparaison au mois précédent est dans « Rythme du mois » : elle compte tout le dépensé (loyer
+ * compris), pas seulement le quotidien que mesure le reste.
  */
 @Composable
 private fun MonthHero(dashboard: Dashboard, onInfo: () -> Unit) {
     val rest = dashboard.dailyBudget - dashboard.dailySpent
+    val day = dashboard.dailyAllowance
+    val today = day.remainingToday
+    // Aujourd'hui négatif : une information en ambre, rattrapée sur les jours suivants (D3).
+    val todayDetail = if (today.isNegative) {
+        day.tomorrowAllowance?.let { "rattrapé demain : ${it.summary()} par jour" }
+    } else {
+        "sur ${day.allowance.summary()} par jour"
+    }
+    val restColor = if (rest.isNegative) BankTheme.status.over else MaterialTheme.colorScheme.onSurface
+    val todayColor = if (today.isNegative) BankTheme.status.warning else MaterialTheme.colorScheme.onSurface
     // Toucher les chiffres en montre le calcul (séance : « d'où vient ce reste ? »).
     GlassCard(strong = true, contentPadding = 20.dp, onClick = onInfo) {
         // Texte agrandi : les deux chiffres l'un sous l'autre plutôt que coupés.
         val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
         if (stacked) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            HeroFigure("Reste du mois", rest.summary(), rest.isNegative)
-            HeroFigure("Par jour", dashboard.dailyAllowance.allowance.summary(), dashboard.dailyAllowance.allowance.isNegative)
+            HeroFigure("Reste du mois", rest.summary(), restColor)
+            HeroFigure("Aujourd'hui", today.summary(), todayColor, todayDetail)
         } else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text("Reste du mois", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(
-                    rest.summary(),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = if (rest.isNegative) BankTheme.status.over else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                )
-            }
-            Column(Modifier.weight(1f)) {
-                Text("Par jour", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(
-                    dashboard.dailyAllowance.allowance.summary(),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = if (dashboard.dailyAllowance.allowance.isNegative) BankTheme.status.over else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                )
-            }
+            HeroFigure("Reste du mois", rest.summary(), restColor, modifier = Modifier.weight(1f))
+            HeroFigure("Aujourd'hui", today.summary(), todayColor, todayDetail, Modifier.weight(1f))
         }
     }
 }
@@ -484,7 +482,7 @@ private fun RestDetailSheet(dashboard: Dashboard, salary: Money?, onDismiss: () 
         title = "D'où vient le reste du mois",
         lines = lines,
         note = (if (salary == null) "Sans salaire confirmé, le budget du quotidien est la somme des enveloppes du quotidien. " else "") +
-            "Par jour : ce reste divisé par les ${dashboard.daysRemaining} jours restants, aujourd'hui compris. " +
+            "Aujourd'hui : le reste du mois au début de la journée, divisé par les ${dashboard.daysRemaining} jours restants, moins les achats du jour. " +
             "Le solde du compte n'entre pas dans ce calcul : l'argent des mois passés est dans « Disponible sur le compte ».",
         onDismiss = onDismiss,
     )
