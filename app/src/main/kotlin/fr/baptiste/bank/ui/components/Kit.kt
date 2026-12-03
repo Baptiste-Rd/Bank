@@ -146,7 +146,8 @@ fun InfoSheet(
                     .drawWithContent {
                         drawContent()
                         if (scroll.canScrollForward) {
-                            val fade = 48.dp.toPx().coerceAtMost(size.height / 3)
+                            // Assez haute pour estomper une ligne et demie : la suite se devine sans être lue.
+                            val fade = 96.dp.toPx().coerceAtMost(size.height / 3)
                             drawRect(
                                 brush = Brush.verticalGradient(
                                     colors = listOf(Color.Black, Color.Transparent),
