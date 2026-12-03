@@ -148,7 +148,7 @@ que l'app soit aboutie. À la relecture mensuelle, une idée qui ne sert aucune 
 - 2026-11-10 · Connexion à la banque sans profil de développeur (D5 = A) · aucune tâche
 - 2026-11-15 · Enveloppe à 0 € pour observer un poste avant d'en fixer le montant : sans signal de dépassement, avec sa moyenne visible sur sa fiche (le formulaire la propose déjà) · T4
 - 2026-12-04 · Formulaire d'enveloppe : montrer l'épargne obtenue si on s'y tient, par mois et sur un an, à côté de « Par jour : X au lieu de Y » ; recoupe E16 et « Essayer un plan » · T4
-- 2026-12-04 · Suivi mensuel avec Claude : envoyer chaque mois les objectifs d'enveloppes et le dépensé réel pour un conseil sur les leviers et les tendances sur plusieurs mois. L'export et la revue des habitudes existent déjà ; au-delà, `produit.md` § 9 exclut toute nouvelle intégration de Claude · T5
+- 2026-12-04 · Suivi mensuel avec Claude : envoyer chaque mois les objectifs d'enveloppes et le dépensé réel pour un conseil sur les leviers et les tendances sur plusieurs mois. L'export et la revue des habitudes existent déjà ; au-delà, `produit.md` § 8 exclut toute nouvelle intégration de Claude · T5
 - 2026-12-03 · « rattrapé demain : X € par jour » se lit de deux façons (dépassement oublié ou à rendre), relecture naïve du lot L2 · T1
 - 2026-12-03 · Détail du reste : montrer la part du jour et les dépenses du jour, pour refaire « Aujourd'hui » depuis la fenêtre (relecture UX du lot L2) · T1
 - 2026-12-01 · Lignes des fenêtres d'explication lues d'un seul tenant par TalkBack (libellé et montant), comme les lignes du plan depuis le lot N1 · T3
