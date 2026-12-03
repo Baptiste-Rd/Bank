@@ -138,7 +138,7 @@ Mots à retirer de l'écran et leur remplaçant :
 | Achat prévu | Une enveloppe « Rare ou ponctuel » avec une date |
 | Restaurer (une enveloppe arrêtée) | « Reprendre » |
 | Remise à zéro, période | « Se renouvelle le » ; « par mois », « par an » |
-| Par jour (grand chiffre) | « Aujourd'hui », avec « sur X € par jour » dessous (décision D3) |
+| Par jour (grand chiffre) | « Aujourd'hui », avec « sur X € par jour » dessous ; négatif, « rattrapé demain : X € par jour » (décision D3) |
 | Ajouter de l'argent | « Ajouter », qui porte le montant quand l'enveloppe dépasse |
 
 Provision, famille, réserve, portefeuille, allocation, couverture sont des mots du code. Ils ne

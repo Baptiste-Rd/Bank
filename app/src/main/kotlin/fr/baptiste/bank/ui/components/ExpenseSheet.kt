@@ -152,7 +152,7 @@ fun ExpenseSheet(
             if (whenChoice == When.WholePeriod && envelope != null) {
                 Text(
                     "Rattrapage : compté comme déjà dépensé sur ${envelope.periodContaining(today).label}, " +
-                        "réparti sur les jours restants au lieu de peser sur aujourd'hui.",
+                        "réparti sur les jours restants, aujourd'hui compris.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

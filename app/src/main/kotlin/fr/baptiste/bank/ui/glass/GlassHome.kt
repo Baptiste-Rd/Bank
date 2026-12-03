@@ -262,9 +262,9 @@ private fun MonthHero(dashboard: Dashboard, onInfo: () -> Unit) {
     // Aujourd'hui négatif : une information en ambre, rattrapée sur les jours suivants (D3).
     val todayDetail = if (today.isNegative) {
         // Rien à rattraper si le mois est déjà dépassé, ni le dernier jour (D3, nuances du lot L2).
-        day.caughtUpTomorrow?.let { "rattrapé demain : ${it.summary()} par jour" }
+        day.caughtUpTomorrow?.let { "rattrapé demain : ${it.summary()}\u00A0par\u00A0jour" }
     } else {
-        "sur ${day.allowance.summary()} par jour"
+        "sur ${day.allowance.summary()}\u00A0par\u00A0jour"
     }
     val restColor = if (rest.isNegative) BankTheme.status.over else MaterialTheme.colorScheme.onSurface
     val todayColor = if (today.isNegative) BankTheme.status.warning else MaterialTheme.colorScheme.onSurface
@@ -483,10 +483,10 @@ private fun RestDetailSheet(dashboard: Dashboard, salary: Money?, onDismiss: () 
         title = "D'où vient le reste du mois",
         lines = lines,
         note = (if (salary == null) "Sans salaire confirmé, le budget du quotidien est la somme des enveloppes du quotidien. " else "") +
-            "Aujourd'hui : ce qui reste du mois avant les achats du jour, divisé par " +
+            "Aujourd'hui : ce qui reste du mois avant les dépenses du jour, divisé par " +
             (if (dashboard.daysRemaining > 1) "les ${dashboard.daysRemaining} jours restants, aujourd'hui compris" else "ce dernier jour") +
-            ", moins les achats du jour. Une opération de la banque arrivée en retard baisse la part du jour. " +
-            "Le solde du compte n'entre pas dans ce calcul : l'argent des mois passés est dans « Disponible sur le compte ».",
+            ", moins les dépenses du jour. Une opération de la banque arrivée en retard le fait baisser. " +
+            "Le solde du compte n'y entre pas : il est dans « Disponible sur le compte ».",
         onDismiss = onDismiss,
     )
 }
