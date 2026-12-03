@@ -48,7 +48,13 @@ data class DailyAllowance(
     val spentToday: Money,
     val remainingToday: Money,
     val tomorrowAllowance: Money? = null,
-)
+) {
+    /**
+     * Ce qu'annonce « rattrapé demain » sous un Aujourd'hui négatif (D3) : la part de demain,
+     * seulement si elle est positive. Rien le dernier jour, ni quand le mois est déjà dépassé.
+     */
+    val caughtUpTomorrow: Money? get() = tomorrowAllowance?.takeIf { it.isPositive }
+}
 
 /**
  * Répartit le budget quotidien restant du mois sur les jours restants, aujourd'hui inclus.

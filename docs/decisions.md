@@ -100,6 +100,10 @@ tu veux nuancer.
   La fenêtre d'explication dit le calcul réel : le reste du mois au début de la journée, divisé
   par les jours restants, moins les achats du jour. Les fenêtres d'explication trop longues
   montrent une ombre en bas pour dire qu'elles défilent (aucun mot, aucun réglage).
+- Nuance, le 2026-12-03, décidée par Baptiste après la relecture logique du lot L2 : I4 dit la
+  vérité plutôt que de figer la part du jour (une opération arrivée en retard la fait baisser, la
+  fenêtre l'explique, le texte du rattrapage aussi) ; « rattrapé demain » ne s'affiche que si le
+  montant est positif, sinon rien sous le chiffre, comme le dernier jour.
 
 ## D4 · Le quotidien : pot commun ou enveloppes strictes ?
 

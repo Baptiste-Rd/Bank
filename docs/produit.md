@@ -91,8 +91,9 @@ Chaque invariant a un test dans `domain/`. Un lot qui en casse un ne se fusionne
 - **I1.** Un même nom donne le même nombre sur tous les écrans, pour le même mois.
 - **I2.** Chaque dépense du mois est comptée une fois et une seule dans le dépensé du mois.
 - **I3.** Reste du mois = budget du quotidien − dépensé du quotidien, opérations à trier comprises.
-- **I4.** Aujourd'hui = part du jour − dépenses du jour. La part du jour ne change pas en cours de
-  journée.
+- **I4.** Aujourd'hui = part du jour − dépenses du jour. La part du jour ne change pas avec les
+  achats du jour ; elle baisse si une opération datée d'avant aujourd'hui (opération de la banque
+  arrivée en retard, rattrapage) est comptée en cours de journée (décision du 2026-12-03, lot L2).
 - **I5.** La somme des lignes du plan du mois est égale au salaire du mois.
 - **I6.** Le reste affiché d'une enveloppe ne dépasse jamais l'argent réuni pour elle.
 - **I7.** Une enveloppe qui a son propre montant montre son reste et son état, qu'elle contienne
