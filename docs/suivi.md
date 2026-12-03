@@ -165,7 +165,20 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : la ligne « Total » en bas de la fenêtre (elle remonte) ; la note « Budget du mois »
      sous la liste (elle devient une ligne en tête).
    - Hors du lot : le reste du backlog.
-4. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+4. Lot L2 (« Aujourd'hui »), fiche validée par Baptiste le 3 décembre, en cours sur
+   `feature/lot-l2` :
+   - Preuve : D3 prise ; « Par jour » (mot retiré, `produit.md` § 7) ne baisse pas avec les achats
+     du jour ; le détail du reste annonce 665,93 / 31 = 21,48 € pour 25 € affichés (relecture
+     naïve du lot N1) ; à 200 %, les fenêtres d'explication cachent leur fin sans le dire.
+   - Tâche : T1.
+   - Tests : `I4` (part du jour 20 €, 12 € d'achats : Aujourd'hui 8 € ; un second achat ne change
+     pas la part du jour) ; montant « rattrapé demain » ; rien le dernier jour du mois.
+   - Recette : saisir une dépense de 10 € : Aujourd'hui baisse de 10 €, « sur X € par jour » reste.
+   - Retiré : le grand chiffre « Par jour » et l'ancienne phrase d'explication.
+   - Ajouté : « Aujourd'hui », « sur X € par jour », « rattrapé demain : X € par jour » (D3) ;
+     l'ombre en bas des fenêtres d'explication qui défilent.
+   - Hors du lot : « Si tu dépenses X € par jour » (Épargne, E16) ; le reste du backlog.
+5. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 

@@ -95,6 +95,11 @@ tu veux nuancer.
 - Recommandation : A. Un chiffre négatif s'affiche en ambre avec « rattrapé demain : X € par
   jour », sans rouge.
 - Comment le vérifier : tâche T1, cible de 10 s.
+- Nuance, le 2026-12-03 (fiche du lot L2, validée par Baptiste) : le dernier jour du mois, un
+  chiffre négatif s'affiche en ambre sans « rattrapé demain », puisqu'il n'y a pas de lendemain.
+  La fenêtre d'explication dit le calcul réel : le reste du mois au début de la journée, divisé
+  par les jours restants, moins les achats du jour. Les fenêtres d'explication trop longues
+  montrent une ombre en bas pour dire qu'elles défilent (aucun mot, aucun réglage).
 
 ## D4 · Le quotidien : pot commun ou enveloppes strictes ?
 
