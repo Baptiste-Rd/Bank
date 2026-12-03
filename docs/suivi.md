@@ -9,9 +9,9 @@ compris. Ce qu'il reste à faire est dans `docs/backlog.md`, les décisions de p
 
 ## Où en est l'app
 
-- `main` = lot N1 (nettoyage, E18), 1er décembre 2026, en attente de la recette de Baptiste ;
-  le lot B1 (`build-266`) l'attend aussi. Base de données v20 (inchangée). CI verte : 263 tests
-  du domaine ; relectures logique (deux tours), naïve et UX passées.
+- `main` = lot L2 (« Aujourd'hui »), 3 décembre 2026, en attente de la recette de Baptiste, comme
+  les lots B1 (`build-266`) et N1 (`build-278`). Base de données v20 (inchangée). CI verte :
+  270 tests du domaine ; relectures logique, naïve et UX passées (deux tours chacune au plus).
 - Rien en attente de fusion : aucune branche `feature/...` n'a de contenu absent de `main`
   (vérifié le 11 novembre ; le seul commit propre à `feature/schema-v7`, les schémas publiés avec
   les captures, est déjà dans `screenshots.yml`). Leur suppression est demandée.
@@ -165,8 +165,8 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : la ligne « Total » en bas de la fenêtre (elle remonte) ; la note « Budget du mois »
      sous la liste (elle devient une ligne en tête).
    - Hors du lot : le reste du backlog.
-4. Lot L2 (« Aujourd'hui »), fiche validée par Baptiste le 3 décembre, en cours sur
-   `feature/lot-l2` :
+4. Lot L2 (« Aujourd'hui »), fiche validée par Baptiste le 3 décembre, livré le jour même, en
+   attente de sa recette (L2 reste ouvert jusque-là) :
    - Preuve : D3 prise ; « Par jour » (mot retiré, `produit.md` § 7) ne baisse pas avec les achats
      du jour ; le détail du reste annonce 665,93 / 31 = 21,48 € pour 25 € affichés (relecture
      naïve du lot N1) ; à 200 %, les fenêtres d'explication cachent leur fin sans le dire.

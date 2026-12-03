@@ -147,5 +147,7 @@ que l'app soit aboutie. À la relecture mensuelle, une idée qui ne sert aucune 
 - 2026-11-09 · « Prévoir une dépense » · T5
 - 2026-11-10 · Connexion à la banque sans profil de développeur (D5 = A) · aucune tâche
 - 2026-11-15 · Enveloppe à 0 € pour observer un poste avant d'en fixer le montant : sans signal de dépassement, avec sa moyenne visible sur sa fiche (le formulaire la propose déjà) · T4
+- 2026-12-03 · « rattrapé demain : X € par jour » se lit de deux façons (dépassement oublié ou à rendre), relecture naïve du lot L2 · T1
+- 2026-12-03 · Détail du reste : montrer la part du jour et les dépenses du jour, pour refaire « Aujourd'hui » depuis la fenêtre (relecture UX du lot L2) · T1
 - 2026-12-01 · Lignes des fenêtres d'explication lues d'un seul tenant par TalkBack (libellé et montant), comme les lignes du plan depuis le lot N1 · T3
 - 2026-12-01 · Épargne indexée sur ce qui reste au compte jusqu'à la clôture du mois : une part (pourcentage ou somme) de ce reste par enveloppe d'épargne, la portion mangée par un dépassement en rouge sur la barre, pour pousser à répartir ou annuler ; les enveloppes restent indexées le mois suivant. Contredit `produit.md` § 5 (épargne décidée en début de mois) ; recoupe la règle 5 et E16 · T5
