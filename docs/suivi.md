@@ -192,7 +192,12 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
    - Hors du lot : E20, E23, les couleurs de D11.
 7. Lot S1 (vrai simulateur, E25, D12), fiche validée par Baptiste le 15 décembre, curseurs
-   indépendants (recommandation acceptée). Étape en cours : prototype cliquable.
+   indépendants (recommandation acceptée). Prototype cliquable publié le 15 décembre
+   (https://claude.ai/artifact/9rQWusi21oNtFK9DLjji9w), relecture naïve réussie au second tour sur
+   T5. Il attend le test de Baptiste. Le prototype change le panneau des résultats prévu par la
+   fiche : épargne voulue, épargne prévue au rythme habituel, budget du quotidien, Aujourd'hui, et
+   une phrase verte ou rouge (« Tu t'en sors », « Il manque X € par mois »). Le reste du mois sort
+   du panneau. À faire valider par Baptiste avec le prototype.
    - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
    - Tâches : T4, T5.
    - Ce qui change : le panneau liste les enveloppes par famille, chacune avec un curseur et une
