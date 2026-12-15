@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package fr.baptiste.bank.ui.glass
 
 import fr.baptiste.bank.ui.components.RowDivider
@@ -150,8 +152,17 @@ fun GlassSavingsContent(
                         modifier = Modifier.padding(top = 6.dp),
                     )
                 }
-                if (!readOnly) savingsLines.firstOrNull()?.let { target ->
-                    GlassPillButton("Mettre de côté", onClick = { onPutAside(target) }, modifier = Modifier.padding(top = 12.dp))
+                // Les deux gestes de l'épargne, côte à côte : mettre de côté, et essayer une autre épargne
+                // (« Essayer un plan », autrefois un bouton texte en bas de l'onglet, E21).
+                if (!readOnly) {
+                    androidx.compose.foundation.layout.FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(top = 12.dp),
+                    ) {
+                        savingsLines.firstOrNull()?.let { target -> GlassPillButton("Mettre de côté", onClick = { onPutAside(target) }) }
+                        GlassPillButton("Essayer un plan", onClick = onTryPlan)
+                    }
                 }
             }
         }
@@ -188,11 +199,6 @@ fun GlassSavingsContent(
                         accent = plannedColor,
                     )
                 }
-            }
-        }
-        item(key = "try-plan") {
-            Box(Modifier.fillMaxWidth(), Alignment.Center) {
-                TextButton(onClick = onTryPlan) { Text("Essayer un plan") }
             }
         }
         // 5. Mois par mois, et le total depuis janvier.

@@ -539,18 +539,11 @@ internal fun LazyListScope.yearAnalysis(
             Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(category.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "${category.average.summary()} / mois",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        // L'évolution mois par mois : « est-ce que ça monte ? » sans calcul.
-                        Sparkline(
-                            report.complete.map { month -> month.categories.firstOrNull { it.name == category.name }?.spent ?: Money.ZERO },
-                            Modifier.padding(start = 8.dp).size(width = 56.dp, height = 16.dp),
-                        )
-                    }
+                    Text(
+                        "${category.average.summary()} / mois",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text(category.total.summary(), style = MaterialTheme.typography.titleMedium)
@@ -595,23 +588,6 @@ internal fun LazyListScope.yearAnalysis(
                 }
             }
         }
-    }
-}
-
-/** Petite courbe d'une série (une valeur par mois), sans axe : la tendance seulement. */
-@Composable
-private fun Sparkline(values: List<Money>, modifier: Modifier = Modifier) {
-    if (values.size < 2) return
-    val color = MaterialTheme.colorScheme.onSurfaceVariant
-    val low = values.minOf { it.cents }
-    val span = (values.maxOf { it.cents } - low).coerceAtLeast(1L)
-    Canvas(modifier) {
-        val step = size.width / (values.size - 1)
-        fun point(index: Int) = Offset(step * index, size.height - size.height * (values[index].cents - low) / span)
-        for (index in 1 until values.size) {
-            drawLine(color, point(index - 1), point(index), strokeWidth = 1.5.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-        }
-        drawCircle(color, radius = 2.dp.toPx(), center = point(values.lastIndex))
     }
 }
 

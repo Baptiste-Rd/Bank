@@ -180,7 +180,18 @@ Suite (point de départ d'une nouvelle conversation) :
    - Hors du lot : « Si tu dépenses X € par jour » (Épargne, E16) ; le reste du backlog.
 5. Lot E19 (compte courant en tête du Résumé, D10), fiche validée le 15 décembre, mis en pause
    avant tout code : le retour d'usage du même jour (D11, E20 à E23) peut changer le Résumé.
-6. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+6. Lot N2 (nettoyage d'usage : E21, E22), proposé le 15 décembre, lancé sur le « go » de Baptiste,
+   sur `feature/lot-n2` :
+   - Preuve : usage du 15 décembre ; « Essayer un plan » introuvable (bouton texte en bas
+     d'Épargne) ; mini courbe de « Par catégorie » jugée inutile.
+   - Tâches : T5 (E21), T6 (E22).
+   - Critère : « Essayer un plan » en bouton à côté de « Mettre de côté », en haut d'Épargne ; plus
+     de `Sparkline`. Captures Épargne et Analyse (année), à taille normale et à 200 %.
+   - Recette : ouvrir Épargne, voir « Essayer un plan » sans défiler ; Analyse, Année : plus de mini
+     courbe en face des catégories.
+   - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
+   - Hors du lot : E20, E23, les couleurs de D11.
+7. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 

@@ -22,9 +22,9 @@ Onglets, dans l'ordre : **Résumé** (où j'en suis ce mois ?), **Budget** (où 
   dépassent ou vont dépasser ; les dépassées d'abord, puis par montant) ; Compte courant (et salaire reçu) et Autres comptes en deux lignes ;
   Dernières dépenses (trois) ; Rythme du mois (et, dessous, l'écart à la même date du mois précédent).
 - Résumé d'un mois terminé : ce qu'il a coûté, son bilan d'épargne, le chemin vers le détail.
-- Épargne : épargne prévue et « Mettre de côté » ; Objectifs (« Répartir » partage une fois ce qui
+- Épargne : épargne prévue, « Mettre de côté » et « Essayer un plan » côte à côte (E21) ; Objectifs (« Répartir » partage une fois ce qui
   est déjà sur les livrets, « Ranger » place ensuite ce qui y a été viré) ; Mes comptes (livrets et
-  placements) ; Mis de côté ; Achats prévus (« Ajouter ») ; Essayer un plan ; Mois par mois.
+  placements) ; Mis de côté ; Achats prévus (« Ajouter ») ; Mois par mois. Analyse, « Par catégorie » : sans mini courbe (E22).
 - L'arbre : une enveloppe ou une catégorie peut en contenir d'autres. Budget montre l'arbre et les
   montants de budget seulement, jamais de dépense ; Dépenses montre le même arbre avec le dépensé du
   mois, recalculé à chaque branche, et le filtre Tout | Mensuel | Ponctuel | Épargne. Un parent
