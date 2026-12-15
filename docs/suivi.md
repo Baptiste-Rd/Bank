@@ -192,27 +192,26 @@ Suite (point de départ d'une nouvelle conversation) :
    - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
    - Hors du lot : E20, E23, les couleurs de D11.
 7. Lot S1 (vrai simulateur, E25, D12), fiche validée par Baptiste le 15 décembre, curseurs
-   indépendants (recommandation acceptée). Prototype cliquable publié le 15 décembre
-   (https://claude.ai/artifact/9rQWusi21oNtFK9DLjji9w), relecture naïve réussie au second tour sur
-   T5. Testé et validé par Baptiste le 15 décembre (« ça m'a l'air bien »), panneau compris.
-   Développement sur `feature/lot-s1`. Écarts au prototype : « Nouvelle enveloppe » propose
-   Épargne, Charges fixes et Au quotidien (une dépense rare demande une date, hors du lot) ;
-   l'épargne prévue s'appelle « Épargne prévue par mois » (l'onglet Épargne a déjà une « Épargne
-   prévue » de fin de mois, autre nombre : I1). Il attendait le test de Baptiste. Le prototype change le panneau des résultats prévu par la
-   fiche : épargne voulue, épargne prévue au rythme habituel, budget du quotidien, Aujourd'hui, et
-   une phrase verte ou rouge (« Tu t'en sors », « Il manque X € par mois »). Le reste du mois sort
-   du panneau. À faire valider par Baptiste avec le prototype.
+   indépendants. Prototype (https://claude.ai/artifact/9rQWusi21oNtFK9DLjji9w) testé par la
+   relecture naïve (réussi au second tour) puis validé par Baptiste le 15 décembre, panneau compris.
+   Développement sur `feature/lot-s1`.
    - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
    - Tâches : T4, T5.
-   - Ce qui change : le panneau liste les enveloppes par famille, chacune avec un curseur et une
-     saisie ; « Nouvelle enveloppe » en ajoute une à la simulation ; budget du quotidien, reste du
-     mois, Aujourd'hui et épargne de fin de mois recalculés en direct par `computeDashboard` sur une
-     copie en mémoire ; ligne de dépense moyenne au quotidien ; « Appliquer » enregistre tout,
-     un seul « Annuler » ; fermer n'enregistre rien.
-   - Tests : +100 € d'épargne baisse le quotidien de 100 € ; appliquer donne au Résumé les chiffres
-     du panneau ; fermer ne change rien ; saisie et curseur d'accord.
-   - Retiré : Projet, Mois, « Dépenser moins » et le verdict Réaliste/Serré/Peu réaliste.
-   - Hors du lot : mode brouillon sur toute l'app ; couleurs de D11.
+   - Ce qui change : les enveloppes par famille (sans les sommes mises à part, au montant fixé),
+     curseur et saisie ; « Nouvelle enveloppe » (Épargne, Charges fixes, Au quotidien) ; en bas,
+     épargne voulue, épargne prévue par mois, budget du quotidien et Aujourd'hui recalculés par
+     `dashboardAt` sur les données essayées (`TrialBase.tried`, même règle que l'enregistrement
+     pour un parent et ses enfants), et une phrase « Tu t'en sors » ou « Il manque X € par mois » ;
+     « Appliquer » enregistre les totaux calculés par le domaine, un seul « Annuler ».
+   - Tests : `EnvelopeTrialTest` (épargne +100 € prise sur le quotidien, enveloppe du quotidien
+     tenue, nouvelle enveloppe, enfant et parent) ; sur l'appareil, appliquer donne au Résumé le
+     budget du quotidien, Aujourd'hui et l'épargne voulue du panneau, et un seul Annuler défait tout.
+   - Recette : essayer +100 € d'épargne, lire la phrase, appliquer, retrouver le budget du
+     quotidien et Aujourd'hui sur le Résumé ; puis Annuler.
+   - Retiré : Projet, Mois, « Dépenser moins », le verdict Réaliste/Serré/Peu réaliste, et leur code
+     (`simulatePlan`, `PlanInput`, `PlanVerdict`, `applyPlan`).
+   - Hors du lot : mode brouillon ; couleurs de D11 ; les objectifs datés restent modifiables ici
+     alors que leur montant se recalcule le mois suivant (reste connu).
 8. Contradiction signalée à Baptiste le 15 décembre : `produit.md` § 7 retire « Mettre de côté »
    (remplacé par « Placer »), l'écran et `refonte-ux.md` l'affichent. Renommer est un choix de
    produit, à trancher.
@@ -231,6 +230,8 @@ Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog
   affiché.
 - Épargne : `readOnly` et les branches « Mis de côté » d'un mois passé ne servent plus (l'onglet est
   toujours sur le mois en cours) : code mort, relevé au lot N2.
+- Lot S1 : un objectif d'épargne daté se modifie dans le simulateur, mais son montant se
+  recalcule dès le mois suivant ; l'Historique dit « Plan appliqué » sans nommer les enveloppes.
 - Rattrapages acceptés avant build-202 : gardent l'ancienne répartition (décision notée dans le doc).
 
 Tri du lot N1 (1er décembre) : les captures, la lecture vocale et la démo du lot B1 sont réglées

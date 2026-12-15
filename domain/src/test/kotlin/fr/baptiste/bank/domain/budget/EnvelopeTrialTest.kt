@@ -27,11 +27,14 @@ class EnvelopeTrialTest {
     private val loyer = envelope(1, "Loyer", EnvelopeType.FIXED, 700)
     private val precaution = envelope(2, "Précaution", EnvelopeType.SAVINGS, 200)
     private val courses = envelope(3, "Courses", EnvelopeType.DAILY, 400)
-    private val sorties = envelope(4, "Sorties", EnvelopeType.DAILY, 50)
+    private val sorties = envelope(4, "Sorties", EnvelopeType.DAILY, 80)
     private val cinema = envelope(5, "Cinéma", EnvelopeType.DAILY, 30, parentId = 4)
 
+    /** Les enveloppes enregistrées : Sorties vaut 80 €, dont 30 € pour Cinéma. */
+    private val raw = listOf(loyer, precaution, courses, sorties, cinema)
+
     private val data = BudgetData(
-        envelopes = listOf(loyer, precaution, courses, sorties, cinema),
+        envelopes = raw.withOwnAmounts(emptyList(), java.time.YearMonth.from(today), null),
         allocations = emptyMap(),
         spendings = listOf(Spending(courses.id, today.withDayOfMonth(3), Money.euros(300))),
         transfers = emptyList(),
@@ -44,7 +47,9 @@ class EnvelopeTrialTest {
     /** Dépense habituelle au quotidien : 900 € par mois. */
     private val usual = Money.euros(900)
 
-    private fun run(trial: EnvelopeTrial) = simulateTrial(data, today, trial, usual)
+    private val base get() = TrialBase(data, raw, emptyList(), null)
+
+    private fun run(trial: EnvelopeTrial) = simulateTrial(base, today, trial, usual)
 
     @Test
     fun `an empty trial shows the figures of the app`() {
@@ -90,14 +95,32 @@ class EnvelopeTrialTest {
         val result = run(EnvelopeTrial(amounts = mapOf(cinema.id to Money.euros(40))))
         // Sorties garde son total (50 + 30 = 80 €) : sa part propre passe à 40 €.
         assertEquals(Money.euros(40), result.ownAmounts.getValue(sorties.id))
+        // Ce qu'on enregistre : le nouveau montant de Cinéma ; Sorties n'est pas touchée.
+        assertEquals(mapOf(cinema.id to Money.euros(40)), result.totals)
         // Le quotidien en enveloppes ne bouge pas : 400 + 40 + 40 = 480 €, comme avant (400 + 50 + 30).
         assertEquals(Money.euros(480), result.dailyEnvelopes)
     }
 
     @Test
     fun `without spending history there is no forecast`() {
-        val result = simulateTrial(data, today, EnvelopeTrial(), usual = null)
+        val result = simulateTrial(base, today, EnvelopeTrial(), usual = null)
         assertNull(result.monthlySavings)
         assertNull(result.gap)
+    }
+
+    @Test
+    fun `a parent typed by hand is saved with what its children cover`() {
+        // Sorties tapée à 60 € de part propre, Cinéma à 40 € : on enregistre 60 + 40 = 100 €.
+        val result = run(EnvelopeTrial(amounts = mapOf(sorties.id to Money.euros(60), cinema.id to Money.euros(40))))
+        assertEquals(Money.euros(100), result.totals.getValue(sorties.id))
+        assertEquals(Money.euros(60), result.ownAmounts.getValue(sorties.id))
+    }
+
+    @Test
+    fun `typing a parent back to its own amount keeps it there`() {
+        // Cinéma à 40 €, Sorties retapée à 50 € (sa part de départ) : le calcul garde 50 €.
+        val result = run(EnvelopeTrial(amounts = mapOf(cinema.id to Money.euros(40), sorties.id to Money.euros(50))))
+        assertEquals(Money.euros(50), result.ownAmounts.getValue(sorties.id))
+        assertEquals(Money.euros(90), result.totals.getValue(sorties.id))
     }
 }

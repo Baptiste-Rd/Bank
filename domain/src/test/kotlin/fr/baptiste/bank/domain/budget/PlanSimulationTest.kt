@@ -25,7 +25,6 @@ class PlanSimulationTest {
     private val pret = envelope(2, EnvelopeType.FIXED, 400)
     private val epargne = envelope(3, EnvelopeType.SAVINGS, 300)
     // Salaire 2 400 € : quotidien 2 400 − 400 − 300 = 1 700 €.
-    private val board = computeDashboard(listOf(courses, pret, epargne), emptyMap(), emptyList(), Money.euros(2400), today)
 
     @Test
     fun `the reference is the daily spending of finished tracked months`() {

@@ -716,4 +716,33 @@ class JournalTest {
         assertEquals(Money.euros(300), undone.first { it.id == coursesId }.amount)
         assertTrue(undone.none { it.name == "Retraite" })
     }
+
+    /**
+     * Lot S1, critère de la fiche : appliquer donne au Résumé les chiffres du panneau. Cinéma dans
+     * Sorties (un enfant change, son parent garde son total) et une enveloppe créée le jour même.
+     */
+    @Test
+    fun applyingATrialGivesTheFiguresShownInThePanel() = runBlocking {
+        repository.setMonthlyIncome(Money.euros(2000))
+        val sorties = repository.saveEnvelope(envelope("Sorties", 80))
+        val cinema = repository.saveEnvelope(envelope("Cinéma", 30))
+        repository.moveInTree(cinema, fr.baptiste.bank.domain.model.TreeDrop.Into(sorties))
+        val retraite = Envelope(
+            id = 0,
+            name = "Retraite",
+            type = EnvelopeType.SAVINGS,
+            frequency = EnvelopeType.SAVINGS.defaultFrequency,
+            amount = Money.euros(100),
+            status = EnvelopeType.SAVINGS.defaultStatus,
+        )
+        val trial = fr.baptiste.bank.domain.budget.EnvelopeTrial(mapOf(cinema to Money.euros(40)), listOf(retraite))
+        val shown = fr.baptiste.bank.domain.budget.simulateTrial(repository.trialBase(today).first(), today, trial, usual = null)
+
+        repository.applyTrial(shown.totals, trial.added)
+        val board = repository.dashboard(today).first()
+        assertEquals(shown.daily, board.dailyBudget)
+        assertEquals(shown.today, board.dailyAllowance.remainingToday)
+        assertEquals(shown.wanted, board.savings.target)
+        assertEquals(Money.euros(80), repository.envelopes.first().first { it.id == sorties }.amount)
+    }
 }

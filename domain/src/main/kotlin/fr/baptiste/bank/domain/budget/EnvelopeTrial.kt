@@ -5,6 +5,7 @@ import fr.baptiste.bank.domain.model.EnvelopeType
 import fr.baptiste.bank.domain.money.Money
 import fr.baptiste.bank.domain.money.sumOfMoney
 import java.time.LocalDate
+import java.time.YearMonth
 
 /*
  * Le simulateur d'enveloppes (« Essayer un plan », lot S1, décision D12). Le mois est recalculé par
@@ -14,7 +15,7 @@ import java.time.LocalDate
  */
 
 /**
- * Un essai : de nouveaux montants (part propre, dans le rythme de l'enveloppe) et des enveloppes
+ * Un essai : de nouveaux montants (part propre, dans le rythme de l'enveloppe, telle que le panneau la montre) et des enveloppes
  * ajoutées (identifiant 0, numérotées pour le calcul seulement).
  */
 data class EnvelopeTrial(
@@ -43,53 +44,93 @@ data class TrialResult(
     val expected: Money?,
     val monthlySavings: Money?,
     val ownAmounts: Map<Long, Money>,
+    /** Dépense habituelle au quotidien, sans l'essai ; null sans historique. */
+    val usual: Money? = null,
+    /** Montants à enregistrer (totaux, parents compris) des enveloppes changées. */
+    val totals: Map<Long, Money> = emptyMap(),
 ) {
     /** Ce qui manque par mois pour atteindre l'épargne voulue (positif), ou null. */
     val gap: Money? get() = monthlySavings?.let { wanted - it }
 }
 
+/**
+ * Ce qu'il faut pour essayer : les données du tableau du jour (parts propres), les enveloppes telles
+ * qu'enregistrées (totaux, parents compris), les catégories de l'arbre et le début du suivi.
+ */
+data class TrialBase(
+    val data: BudgetData,
+    val raw: List<Envelope>,
+    val groups: List<GroupNode>,
+    val since: YearMonth?,
+)
+
+/** Les données essayées, et les montants à enregistrer (totaux) pour les enveloppes changées. */
+data class TriedData(val data: BudgetData, val totals: Map<Long, Money>, val added: List<Envelope>)
+
 /** Identifiant de calcul des enveloppes ajoutées : négatif, jamais en base. */
 private fun addedId(index: Int): Long = -1L - index
 
-/** Les données de [today] avec l'essai appliqué, comme les enregistrerait l'app. */
-fun BudgetData.tried(trial: EnvelopeTrial, today: LocalDate): BudgetData {
-    val ids = envelopes.map { it.id }.toSet()
-    // Un enfant qui change prend sur la part propre de son parent, dont le total ne bouge pas.
-    val parentShift = mutableMapOf<Long, Money>()
-    for ((id, amount) in trial.amounts) {
-        val child = envelopes.firstOrNull { it.id == id } ?: continue
-        val parent = child.parentId?.takeIf { it in ids && it !in trial.amounts } ?: continue
-        val parentEnvelope = envelopes.first { it.id == parent }
-        val shift = (amount - child.amount).convert(from = child.frequency, to = parentEnvelope.frequency)
-        parentShift[parent] = (parentShift[parent] ?: Money.ZERO) + shift
+/** Le nouveau montant d'une enveloppe, comme l'enregistre l'app : la période en cours le reçoit, report gardé. */
+private fun Envelope.withAmount(amount: Money, today: LocalDate): Envelope {
+    val current = currentPeriodWithAmount(today, amount)
+    return copy(amount = amount, periods = if (current == null) periods else periods.map { if (it.key == current.key) current else it })
+}
+
+/**
+ * L'essai appliqué aux enveloppes enregistrées, par la règle même de l'app : un enfant change son
+ * montant ; un parent reçoit sa part propre plus ce que ses enfants couvrent (`childrenAmounts`),
+ * des plus profonds aux plus hauts ; la couverture de la période en cours est recalculée comme le
+ * fait l'enregistrement ; puis les calculs voient les parts propres (`withOwnAmounts`).
+ */
+fun TrialBase.tried(trial: EnvelopeTrial, today: LocalDate): TriedData {
+    val month = YearMonth.from(today)
+    val ids = raw.map { it.id }.toSet()
+    val parentOf = raw.associate { it.id to it.parentId?.takeIf { parent -> parent in ids } }
+    val parents = parentOf.values.filterNotNull().toSet()
+    fun depth(id: Long): Int {
+        var level = 0
+        var current = parentOf[id]
+        while (current != null && level < raw.size) { level++; current = parentOf[current] }
+        return level
     }
-    fun newAmount(envelope: Envelope): Money? = trial.amounts[envelope.id]
-        ?: parentShift[envelope.id]?.let { (envelope.amount - it).let { own -> if (own.isNegative) Money.ZERO else own } }
-    var allocs = allocations
-    val changed = envelopes.map { envelope ->
-        val amount = newAmount(envelope) ?: return@map envelope
-        val current = envelope.currentPeriodWithAmount(today, amount)
-        if (current != null) allocs = allocs + ((envelope.id to current.key) to current.amount)
-        envelope.copy(
-            amount = amount,
-            firstAmount = null,
-            periods = envelope.periods.map { if (it.key == current?.key) current else it },
-        )
+    var work = raw
+    fun replace(id: Long, change: (Envelope) -> Envelope) { work = work.map { if (it.id == id) change(it) else it } }
+    trial.amounts.filterKeys { it in ids && it !in parents }.forEach { (id, amount) -> replace(id) { it.withAmount(amount, today) } }
+    trial.amounts.filterKeys { it in parents }.keys.sortedByDescending(::depth).forEach { id ->
+        val covered = childrenAmounts(work, groups, month, since)[id] ?: Money.ZERO
+        replace(id) { it.withAmount(trial.amounts.getValue(id) + covered, today) }
     }
     val added = trial.added.mapIndexed { index, envelope ->
         envelope.copy(id = addedId(index), start = envelope.start ?: today.withDayOfMonth(1))
     }
-    return copy(envelopes = changed + added, allocations = allocs)
+    // Comme l'enregistrement : la période en cours de chaque enveloppe porte ce que ses enfants couvrent.
+    val children = childrenAmounts(work, groups, month, since)
+    work = work.map { envelope ->
+        if (envelope.archived) return@map envelope
+        val current = envelope.periods.firstOrNull { today in it.start..it.endInclusive } ?: return@map envelope
+        val target = children[envelope.id] ?: Money.ZERO
+        if (current.covered == target) envelope else envelope.copy(periods = envelope.periods.map { if (it.key == current.key) it.copy(covered = target) else it })
+    }
+    val own = (work + added).withOwnAmounts(groups, month, since).filter { !it.archived || it.retiredOn != null }
+    val allocations = data.allocations + work.flatMap { envelope ->
+        envelope.periods.map { (envelope.id to it.key) to (it.amount - it.covered).let { left -> if (left.isNegative) Money.ZERO else left } }
+    }
+    val changed = trial.amounts.keys.filter { it in ids }
+    return TriedData(
+        data = data.copy(envelopes = own, allocations = allocations),
+        totals = changed.associateWith { id -> work.first { it.id == id }.amount },
+        added = trial.added,
+    )
 }
 
 /**
  * Le mois de [today] si l'essai était appliqué. [usual] : dépense habituelle du quotidien par mois
  * (moyenne des mois terminés retenus), null sans historique.
  */
-fun simulateTrial(data: BudgetData, today: LocalDate, trial: EnvelopeTrial, usual: Money?): TrialResult {
-    val before = dashboardAt(data, today)
-    val triedData = data.tried(trial, today)
-    val after = dashboardAt(triedData, today)
+fun simulateTrial(base: TrialBase, today: LocalDate, trial: EnvelopeTrial, usual: Money?): TrialResult {
+    val before = dashboardAt(base.data, today)
+    val tried = base.tried(trial, today)
+    val after = dashboardAt(tried.data, today)
     fun dailyShares(board: Dashboard) = board.envelopes
         .filter { it.envelope.type == EnvelopeType.DAILY && !it.stopped }
         .sumOfMoney { it.monthlyShare }
@@ -102,7 +143,9 @@ fun simulateTrial(data: BudgetData, today: LocalDate, trial: EnvelopeTrial, usua
         today = after.dailyAllowance.remainingToday,
         dailyEnvelopes = dailyEnvelopes,
         expected = expected,
+        usual = usual,
         monthlySavings = expected?.let { wanted + after.dailyBudget - it },
-        ownAmounts = triedData.envelopes.associate { it.id to it.amount },
+        ownAmounts = tried.data.envelopes.associate { it.id to it.amount },
+        totals = tried.totals,
     )
 }

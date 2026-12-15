@@ -548,14 +548,14 @@ fun AppDialogs(
         }
         OpenDialog.TryPlan -> {
             val history by viewModel.dailySpendingHistory.collectAsStateWithLifecycle()
-            val data by viewModel.todayData.collectAsStateWithLifecycle()
-            val loaded = data
+            val base by viewModel.trialBase.collectAsStateWithLifecycle()
+            val loaded = base
             if (loaded != null) {
                 PlanSimulatorSheet(
-                    data = loaded,
+                    base = loaded,
                     history = history.orEmpty(),
-                    onApply = { amounts, added ->
-                        viewModel.applyTrial(amounts, added)
+                    onApply = { totals, added ->
+                        viewModel.applyTrial(totals, added)
                         controller.notify("Plan appliqué.")
                         close()
                     },

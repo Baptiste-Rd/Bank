@@ -25,13 +25,15 @@ tu veux nuancer.
 - Pourquoi maintenant : E25. « Essayer un plan » ne recalcule pas le mois comme si le changement
   était appliqué.
 - Option A, une simulation dans le panneau : chaque enveloppe a un curseur et une saisie précise ;
-  un bouton crée une nouvelle enveloppe dans la simulation ; le reste du mois, Aujourd'hui et
-  l'épargne de fin de mois se recalculent en direct par les fonctions mêmes de l'app ; « Appliquer »
+  un bouton crée une nouvelle enveloppe dans la simulation ; l'épargne voulue, l'épargne prévue par
+  mois, le budget du quotidien et Aujourd'hui se recalculent en direct par les fonctions mêmes de
+  l'app (panneau du prototype validé le 2026-12-15, sans le reste du mois) ; « Appliquer »
   enregistre, fermer n'enregistre rien · contenu, sans confusion avec les vrais chiffres.
 - Option B, un mode brouillon sur toute l'app · plus complet · risque de confondre réel et simulé.
 - Recommandation de Claude : A. Choix de Baptiste : A.
-- Comment le vérifier : Baptiste essaie une nouvelle épargne, voit chaque chiffre du mois changer,
-  applique, et retrouve exactement ces chiffres sur le Résumé.
+- Comment le vérifier : Baptiste essaie une nouvelle épargne, applique, et retrouve exactement le
+  budget du quotidien et Aujourd'hui du panneau sur le Résumé, et l'épargne voulue dans Épargne
+  (« Objectif »). L'épargne prévue par mois n'a pas d'équivalent ailleurs.
 
 ## D11 · L'app répond-elle d'abord sur le quotidien ou sur l'épargne de fin de mois ?
 

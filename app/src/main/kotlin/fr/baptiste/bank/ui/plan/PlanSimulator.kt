@@ -36,7 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import fr.baptiste.bank.domain.budget.BudgetData
+import fr.baptiste.bank.domain.budget.TrialBase
 import fr.baptiste.bank.domain.budget.EnvelopeTrial
 import fr.baptiste.bank.domain.budget.MonthDailySpending
 import fr.baptiste.bank.domain.budget.average
@@ -76,15 +76,17 @@ private val NEW_TYPES = listOf(EnvelopeType.SAVINGS, EnvelopeType.FIXED, Envelop
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun PlanSimulatorSheet(
-    data: BudgetData,
+    base: TrialBase,
     /** Dépense du quotidien des derniers mois terminés. */
     history: List<MonthDailySpending>,
-    onApply: (amounts: Map<Long, Money>, added: List<Envelope>) -> Unit,
+    /** Reçoit les montants à enregistrer (totaux) et les enveloppes ajoutées. */
+    onApply: (totals: Map<Long, Money>, added: List<Envelope>) -> Unit,
     onDismiss: () -> Unit,
     today: LocalDate = LocalDate.now(),
 ) {
-    val board = remember(data, today) { dashboardAt(data, today) }
-    val lines = remember(board) { board.envelopes.filter { !it.stopped } }
+    val board = remember(base, today) { dashboardAt(base.data, today) }
+    // Une somme mise à part ne change pas ici : son montant est fixé, on y ajoute ou retire depuis sa fiche.
+    val lines = remember(board) { board.envelopes.filter { !it.stopped && it.envelope.type != EnvelopeType.LUMP } }
     // Montants essayés, en texte (le champ) : la source unique ; le curseur s'y règle.
     var texts by remember { mutableStateOf(emptyMap<Long, String>()) }
     var added by remember { mutableStateOf(emptyList<Envelope>()) }
@@ -95,13 +97,13 @@ fun PlanSimulatorSheet(
     val tried = added.mapIndexed { index, envelope ->
         texts[-1L - index]?.let(::parseMoney)?.takeIf { !it.isNegative }?.let { envelope.copy(amount = it) } ?: envelope
     }
+    // Toute valeur touchée compte, même remise à son montant de départ : le champ dit ce que le calcul utilise.
     val amounts = texts.filterKeys { it > 0 }.mapNotNull { (id, text) ->
-        val original = lines.firstOrNull { it.envelope.id == id }?.envelope?.amount
-        parseMoney(text)?.takeIf { !it.isNegative && it != original }?.let { id to it }
+        parseMoney(text)?.takeIf { !it.isNegative }?.let { id to it }
     }.toMap()
     val usual = history.filter { it.month !in excluded }.average()
-    val result = simulateTrial(data, today, EnvelopeTrial(amounts, tried), usual)
-    val changed = amounts.isNotEmpty() || added.isNotEmpty()
+    val result = simulateTrial(base, today, EnvelopeTrial(amounts, tried), usual)
+    val changed = result.totals.any { (id, total) -> base.raw.firstOrNull { it.id == id }?.amount != total } || added.isNotEmpty()
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxHeight(0.95f).navigationBarsPadding()) {
@@ -210,7 +212,7 @@ fun PlanSimulatorSheet(
                     texts = emptyMap()
                     added = emptyList()
                 },
-                onApply = { onApply(amounts, tried) },
+                onApply = { onApply(result.totals, tried) },
             )
         }
     }
@@ -332,11 +334,19 @@ private fun TrialSummary(
                 )
             }
             val gap = result.gap
+            val expected = result.expected
+            val usualNow = result.usual
             val verdict = when {
                 result.dailyEnvelopes > result.daily ->
                     "Tes enveloppes du quotidien (${result.dailyEnvelopes.summary()}) dépassent le budget du quotidien (${result.daily.summary()})." to status.over
                 gap == null -> "Pas encore de mois terminé pour comparer à ta dépense habituelle." to null
-                !gap.isPositive -> "Tu t'en sors : ta dépense habituelle au quotidien tient dans le budget." to status.gain
+                !gap.isPositive -> (
+                    if (expected != null && usualNow != null && expected < usualNow) {
+                        "Tu t'en sors, si tu tiens tes enveloppes du quotidien."
+                    } else {
+                        "Tu t'en sors : ta dépense habituelle au quotidien tient dans le budget."
+                    }
+                    ) to status.gain
                 else -> {
                     val perDay = gap.divideCeil(30L)
                     val already = if (changed) "" else "Avec ton budget actuel, il manque déjà ${gap.summary()} par mois. "
