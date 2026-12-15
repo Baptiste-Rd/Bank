@@ -148,6 +148,10 @@ l'écran :
   inutile : à retirer (usage, 2026-12-15) · T6
 - [ ] **E23** (2) Un salaire saisi comme dépense passe sans alerte : un montant qui ressemble à une
   rentrée d'argent devrait être signalé avant d'être compté (usage, 2026-12-15) · T2
+- [ ] **E24** (2) Analyse, Année, à 200 % : le titre « Par catégorie » s'écrit lettre par lettre
+  (le texte de droite de l'en-tête prend toute la largeur, `GlassCommon.kt` 92-94) et la légende
+  du graphique est coupée. À vérifier aussi : « 412 € / mois » de Nourriture ne se recalcule pas
+  depuis le total (relectures du lot N2) · T6
 - [ ] **L13** (2) Libellés avec « Carte 1567 » : vérifier que l'avis de Claude, qui annonce
   « aucun numéro », les retire bien avant l'envoi.
 

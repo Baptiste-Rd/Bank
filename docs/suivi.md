@@ -181,7 +181,7 @@ Suite (point de départ d'une nouvelle conversation) :
 5. Lot E19 (compte courant en tête du Résumé, D10), fiche validée le 15 décembre, mis en pause
    avant tout code : le retour d'usage du même jour (D11, E20 à E23) peut changer le Résumé.
 6. Lot N2 (nettoyage d'usage : E21, E22), proposé le 15 décembre, lancé sur le « go » de Baptiste,
-   sur `feature/lot-n2` :
+   livré dans `build-295`, en attente de sa recette :
    - Preuve : usage du 15 décembre ; « Essayer un plan » introuvable (bouton texte en bas
      d'Épargne) ; mini courbe de « Par catégorie » jugée inutile.
    - Tâches : T5 (E21), T6 (E22).
@@ -191,9 +191,12 @@ Suite (point de départ d'une nouvelle conversation) :
      courbe en face des catégories.
    - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
    - Hors du lot : E20, E23, les couleurs de D11.
-7. À signaler avant E19 et les couleurs de D11 : D10 (compte courant à gauche, Aujourd'hui à droite)
+7. Contradiction signalée à Baptiste le 15 décembre : `produit.md` § 7 retire « Mettre de côté »
+   (remplacé par « Placer »), l'écran et `refonte-ux.md` l'affichent. Renommer est un choix de
+   produit, à trancher.
+8. À signaler avant E19 et les couleurs de D11 : D10 (compte courant à gauche, Aujourd'hui à droite)
    et D11 B (l'épargne des mois passés sur le Résumé) donneraient trois chiffres en tête.
-8. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+9. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 
