@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -254,7 +255,10 @@ private fun TrialRow(name: String, rhythm: String, original: Money?, text: Strin
             value = ((value ?: reference).cents.coerceIn(0, top)).toFloat(),
             onValueChange = { cents -> onText(Money((cents.toLong() / 500) * 500).fieldText()) },
             valueRange = 0f..top.toFloat(),
-            modifier = Modifier.semantics { contentDescription = "$name, curseur" },
+            modifier = Modifier.semantics {
+                contentDescription = "$name, curseur"
+                stateDescription = "${(value ?: reference).summary()} $rhythm"
+            },
         )
     }
 }
@@ -311,8 +315,10 @@ private fun TrialSummary(
     // Au plus 40 % de l'écran : à texte agrandi, la liste reste visible et le bas défile.
     val maxHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.4f).dp
     Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth().heightIn(max = maxHeight)) {
+      Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
+        // Les chiffres et la phrase défilent si besoin ; les deux boutons restent toujours visibles.
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -339,7 +345,12 @@ private fun TrialSummary(
                 Figure(
                     "Aujourd'hui",
                     result.today.summary(),
-                    if (result.today.isNegative) "déjà dépassé" else "reste aujourd'hui",
+                    // Le même texte que sur le Résumé (D3).
+                    if (result.today.isNegative) {
+                        result.caughtUpTomorrow?.let { "rattrapé demain\u00A0: ${it.summary()}\u00A0par\u00A0jour" } ?: ""
+                    } else {
+                        "sur ${result.allowance.summary()}\u00A0par\u00A0jour"
+                    },
                     if (result.today.isNegative) status.warning else null,
                     Modifier.weight(1f),
                 )
@@ -365,11 +376,12 @@ private fun TrialSummary(
                 }
             }
             Text(verdict.first, style = MaterialTheme.typography.bodyMedium, color = verdict.second ?: MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = onReset, enabled = changed, modifier = Modifier.weight(1f)) { Text("Tout annuler") }
-                Button(onClick = onApply, enabled = changed, modifier = Modifier.weight(1f)) { Text("Appliquer") }
-            }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = onReset, enabled = changed, modifier = Modifier.weight(1f)) { Text("Tout annuler", maxLines = 1) }
+            Button(onClick = onApply, enabled = changed, modifier = Modifier.weight(1f)) { Text("Appliquer", maxLines = 1) }
+        }
+      }
     }
 }
 

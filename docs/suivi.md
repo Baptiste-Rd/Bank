@@ -200,7 +200,11 @@ Suite (point de départ d'une nouvelle conversation) :
    mois » confondue avec l'« Épargne prévue » d'Épargne) : épargne en tête, panneau limité à 40 %
    de l'écran, libellé « Épargne au rythme habituel ». Livré dans `build-305`, relecture naïve
    réussie au second tour, 73 tests sur l'appareil verts (dont le critère de la fiche). En attente
-   de la recette de Baptiste ; E25 reste ouvert jusque-là.
+   de la recette de Baptiste ; E25 reste ouvert jusque-là. Relecture UX : boutons hors de la zone
+   qui défile, texte sous Aujourd'hui identique au Résumé (D3), curseurs qui annoncent le montant.
+   Signalé à Baptiste : « Épargne voulue », « Épargne au rythme habituel », « Appliquer » et
+   « Ajouter à l'essai » ne sont pas au § 7 de `produit.md` ; « Épargne voulue » s'appelle
+   « Objectif » dans Épargne. À trancher.
    - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
    - Tâches : T4, T5.
    - Ce qui change : les enveloppes par famille (sans les sommes mises à part, au montant fixé),

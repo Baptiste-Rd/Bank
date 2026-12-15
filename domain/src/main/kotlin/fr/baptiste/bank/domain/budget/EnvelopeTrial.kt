@@ -48,6 +48,9 @@ data class TrialResult(
     val usual: Money? = null,
     /** Montants à enregistrer (totaux, parents compris) des enveloppes changées. */
     val totals: Map<Long, Money> = emptyMap(),
+    /** La part du jour et le « rattrapé demain » d'Aujourd'hui, comme sur le Résumé (D3). */
+    val allowance: Money = Money.ZERO,
+    val caughtUpTomorrow: Money? = null,
 ) {
     /** Ce qui manque par mois pour atteindre l'épargne voulue (positif), ou null. */
     val gap: Money? get() = monthlySavings?.let { wanted - it }
@@ -147,5 +150,7 @@ fun simulateTrial(base: TrialBase, today: LocalDate, trial: EnvelopeTrial, usual
         monthlySavings = expected?.let { wanted + after.dailyBudget - it },
         ownAmounts = tried.data.envelopes.associate { it.id to it.amount },
         totals = tried.totals,
+        allowance = after.dailyAllowance.allowance,
+        caughtUpTomorrow = after.dailyAllowance.caughtUpTomorrow,
     )
 }
