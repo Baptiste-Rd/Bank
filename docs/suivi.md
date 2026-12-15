@@ -178,7 +178,9 @@ Suite (point de départ d'une nouvelle conversation) :
    - Ajouté : « Aujourd'hui », « sur X € par jour », « rattrapé demain : X € par jour » (D3) ;
      l'ombre en bas des fenêtres d'explication qui défilent.
    - Hors du lot : « Si tu dépenses X € par jour » (Épargne, E16) ; le reste du backlog.
-5. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+5. Lot E19 (compte courant en tête du Résumé, D10), fiche validée le 15 décembre, mis en pause
+   avant tout code : le retour d'usage du même jour (D11, E20 à E23) peut changer le Résumé.
+6. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 

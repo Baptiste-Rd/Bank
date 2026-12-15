@@ -19,6 +19,21 @@ tu veux nuancer.
 - Comment le vérifier : la tâche ou la mesure qui dira si le choix était bon.
 ```
 
+## D11 · L'app répond-elle d'abord sur le quotidien ou sur l'épargne de fin de mois ?
+
+- État : en attente de Baptiste (retour d'usage du 2026-12-15)
+- Pourquoi maintenant : Baptiste veut « tout axer sur l'épargne de fin de mois », voir d'abord en
+  vert ce qui a été épargné les mois passés, les dépenses en neutre, le rouge pour le seul déficit
+  par rapport au prévu, et épurer l'app pour qu'elle se comprenne sans calcul de tête.
+- Option A, l'épargne devient la promesse : `produit.md` § 1 est réécrit (« combien vais-je
+  épargner ce mois, et suis-je dans les clous ? ») ; le Résumé, les couleurs et l'ordre des lots
+  suivent ; D3 et D10 sont revues · un seul fil pour tout l'écran · une refonte, qui repousse les
+  lots en cours.
+- Option B, l'épargne en second chiffre du Résumé, sans changer la promesse : les couleurs
+  (vert pour l'épargne, neutre pour les dépenses, rouge pour le déficit) s'appliquent partout ;
+  « Aujourd'hui » garde sa place · peu de rupture · deux questions coexistent à l'écran.
+- Recommandation de Claude : à donner avec la fiche, après la recette des lots en attente.
+
 ## D10 · Quel grand chiffre à gauche du Résumé ?
 
 - État : prise le 2026-12-15 : option A
