@@ -1,5 +1,8 @@
 package fr.baptiste.bank.ui.plan
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -67,8 +70,8 @@ import java.util.Locale
  * un seul changement ; fermer n'enregistre rien.
  */
 
-/** Ordre des familles dans le panneau : ce qui est fixé d'abord, le quotidien en dernier. */
-private val FAMILY_ORDER = listOf(EnvelopeFamily.FIXED, EnvelopeFamily.PROVISIONS, EnvelopeFamily.SAVINGS, EnvelopeFamily.DAILY)
+/** Ordre des familles dans le panneau : l'épargne d'abord (la question qu'on vient poser), puis le quotidien. */
+private val FAMILY_ORDER = listOf(EnvelopeFamily.SAVINGS, EnvelopeFamily.DAILY, EnvelopeFamily.FIXED, EnvelopeFamily.PROVISIONS)
 
 /** Les sortes d'enveloppe qu'on peut ajouter ici : un montant par mois, sans date. */
 private val NEW_TYPES = listOf(EnvelopeType.SAVINGS, EnvelopeType.FIXED, EnvelopeType.DAILY)
@@ -149,7 +152,7 @@ fun PlanSimulatorSheet(
                                     name = envelope.name,
                                     rhythm = "par mois · pas encore enregistrée",
                                     original = null,
-                                    text = texts[key] ?: envelope.amount.toFieldText(),
+                                    text = texts[key] ?: envelope.amount.fieldText(),
                                     onText = { text -> texts = texts + (key to text) },
                                 )
                             } else {
@@ -158,7 +161,7 @@ fun PlanSimulatorSheet(
                                     name = envelope.name,
                                     rhythm = envelope.frequency.label,
                                     original = envelope.amount,
-                                    text = texts[envelope.id] ?: shown.toFieldText(),
+                                    text = texts[envelope.id] ?: shown.fieldText(),
                                     onText = { text -> texts = texts + (envelope.id to text) },
                                 )
                             }
@@ -218,6 +221,9 @@ fun PlanSimulatorSheet(
     }
 }
 
+/** Le montant dans le champ : « 1200 » pour un compte rond, « 21,67 » sinon. */
+private fun Money.fieldText(): String = if (cents % 100 == 0L) (cents / 100).toString() else toFieldText()
+
 /** Une enveloppe de l'essai : le nom, son rythme, le montant de départ s'il a changé, la saisie et le curseur. */
 @Composable
 private fun TrialRow(name: String, rhythm: String, original: Money?, text: String, onText: (String) -> Unit) {
@@ -246,7 +252,7 @@ private fun TrialRow(name: String, rhythm: String, original: Money?, text: Strin
         }
         Slider(
             value = ((value ?: reference).cents.coerceIn(0, top)).toFloat(),
-            onValueChange = { cents -> onText(Money((cents.toLong() / 500) * 500).toFieldText()) },
+            onValueChange = { cents -> onText(Money((cents.toLong() / 500) * 500).fieldText()) },
             valueRange = 0f..top.toFloat(),
             modifier = Modifier.semantics { contentDescription = "$name, curseur" },
         )
@@ -302,18 +308,23 @@ private fun TrialSummary(
     onApply: () -> Unit,
 ) {
     val status = BankTheme.status
-    Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // Au plus 40 % de l'écran : à texte agrandi, la liste reste visible et le bas défile.
+    val maxHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.4f).dp
+    Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth().heightIn(max = maxHeight)) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Figure("Épargne voulue", result.wanted.summary(), before(result.wanted, wantedBefore), null, Modifier.weight(1f))
+                Figure("Épargne voulue", result.wanted.summary(), if (changed) before(result.wanted, wantedBefore) else "par mois", null, Modifier.weight(1f))
                 val gap = result.gap
                 Figure(
-                    "Épargne prévue par mois",
+                    "Épargne au rythme habituel",
                     result.monthlySavings?.summary() ?: "—",
                     when {
                         gap == null -> "sans mois pour comparer"
-                        gap.isPositive -> "manque ${gap.summary()}"
-                        else -> "objectif atteint"
+                        gap.isPositive -> "par mois, manque ${gap.summary()}"
+                        else -> "par mois, voulue atteinte"
                     },
                     when {
                         gap == null -> null
@@ -324,7 +335,7 @@ private fun TrialSummary(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Figure("Budget du quotidien", result.daily.summary(), before(result.daily, dailyBefore), null, Modifier.weight(1f))
+                Figure("Budget du quotidien", result.daily.summary(), if (changed) before(result.daily, dailyBefore) else "par mois", null, Modifier.weight(1f))
                 Figure(
                     "Aujourd'hui",
                     result.today.summary(),
@@ -342,9 +353,9 @@ private fun TrialSummary(
                 gap == null -> "Pas encore de mois terminé pour comparer à ta dépense habituelle." to null
                 !gap.isPositive -> (
                     if (expected != null && usualNow != null && expected < usualNow) {
-                        "Tu t'en sors, si tu tiens tes enveloppes du quotidien."
+                        "Sur un mois, tu t'en sors si tu tiens tes enveloppes du quotidien."
                     } else {
-                        "Tu t'en sors : ta dépense habituelle au quotidien tient dans le budget."
+                        "Sur un mois, tu t'en sors : ta dépense habituelle au quotidien tient dans le budget."
                     }
                     ) to status.gain
                 else -> {

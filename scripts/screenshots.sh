@@ -130,7 +130,7 @@ shot_budget glass-somme-formulaire --es tab BUDGET --es dialog LUMP_FORM
 # Une catégorie sans dépense ce mois-ci, dépliée : ses enveloppes à 0 € y sont.
 shot_budget glass-categorie-sans-depense --es tab OPERATIONS --es expand Voyages
 shot_budget glass-essayer-un-plan --es tab BUDGET --es dialog PLAN
-adb shell input swipe 540 1900 540 900 900
+adb shell input swipe 540 1200 540 400 900
 sleep 2
 adb exec-out screencap -p > "$OUT/glass-essayer-un-plan-suite.png"
 shot_budget glass-operations-tri --es tab OPERATIONS --es spendingView LIST

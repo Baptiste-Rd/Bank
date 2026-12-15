@@ -26,14 +26,14 @@ tu veux nuancer.
   était appliqué.
 - Option A, une simulation dans le panneau : chaque enveloppe a un curseur et une saisie précise ;
   un bouton crée une nouvelle enveloppe dans la simulation ; l'épargne voulue, l'épargne prévue par
-  mois, le budget du quotidien et Aujourd'hui se recalculent en direct par les fonctions mêmes de
+  mois (« Épargne au rythme habituel » à l'écran), le budget du quotidien et Aujourd'hui se recalculent en direct par les fonctions mêmes de
   l'app (panneau du prototype validé le 2026-12-15, sans le reste du mois) ; « Appliquer »
   enregistre, fermer n'enregistre rien · contenu, sans confusion avec les vrais chiffres.
 - Option B, un mode brouillon sur toute l'app · plus complet · risque de confondre réel et simulé.
 - Recommandation de Claude : A. Choix de Baptiste : A.
 - Comment le vérifier : Baptiste essaie une nouvelle épargne, applique, et retrouve exactement le
   budget du quotidien et Aujourd'hui du panneau sur le Résumé, et l'épargne voulue dans Épargne
-  (« Objectif »). L'épargne prévue par mois n'a pas d'équivalent ailleurs.
+  (« Objectif »). L'épargne au rythme habituel n'a pas d'équivalent ailleurs.
 
 ## D11 · L'app répond-elle d'abord sur le quotidien ou sur l'épargne de fin de mois ?
 

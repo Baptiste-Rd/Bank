@@ -194,12 +194,15 @@ Suite (point de départ d'une nouvelle conversation) :
 7. Lot S1 (vrai simulateur, E25, D12), fiche validée par Baptiste le 15 décembre, curseurs
    indépendants. Prototype (https://claude.ai/artifact/9rQWusi21oNtFK9DLjji9w) testé par la
    relecture naïve (réussi au second tour) puis validé par Baptiste le 15 décembre, panneau compris.
-   Développement sur `feature/lot-s1`.
+   Développement sur `feature/lot-s1`, fusionné dans `build-303` ; la relecture naïve de l'app a
+   échoué sur T5 (épargne hors de l'écran, panneau qui couvre tout à 200 %, « Épargne prévue par
+   mois » confondue avec l'« Épargne prévue » d'Épargne) : épargne en tête, panneau limité à 40 %
+   de l'écran, libellé « Épargne au rythme habituel ».
    - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
    - Tâches : T4, T5.
    - Ce qui change : les enveloppes par famille (sans les sommes mises à part, au montant fixé),
      curseur et saisie ; « Nouvelle enveloppe » (Épargne, Charges fixes, Au quotidien) ; en bas,
-     épargne voulue, épargne prévue par mois, budget du quotidien et Aujourd'hui recalculés par
+     épargne voulue, épargne au rythme habituel, budget du quotidien et Aujourd'hui recalculés par
      `dashboardAt` sur les données essayées (`TrialBase.tried`, même règle que l'enregistrement
      pour un parent et ses enfants), et une phrase « Tu t'en sors » ou « Il manque X € par mois » ;
      « Appliquer » enregistre les totaux calculés par le domaine, un seul « Annuler ».
