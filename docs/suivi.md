@@ -191,12 +191,25 @@ Suite (point de départ d'une nouvelle conversation) :
      courbe en face des catégories.
    - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
    - Hors du lot : E20, E23, les couleurs de D11.
-7. Contradiction signalée à Baptiste le 15 décembre : `produit.md` § 7 retire « Mettre de côté »
+7. Lot S1 (vrai simulateur, E25, D12), fiche validée par Baptiste le 15 décembre, curseurs
+   indépendants (recommandation acceptée). Étape en cours : prototype cliquable.
+   - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
+   - Tâches : T4, T5.
+   - Ce qui change : le panneau liste les enveloppes par famille, chacune avec un curseur et une
+     saisie ; « Nouvelle enveloppe » en ajoute une à la simulation ; budget du quotidien, reste du
+     mois, Aujourd'hui et épargne de fin de mois recalculés en direct par `computeDashboard` sur une
+     copie en mémoire ; ligne de dépense moyenne au quotidien ; « Appliquer » enregistre tout,
+     un seul « Annuler » ; fermer n'enregistre rien.
+   - Tests : +100 € d'épargne baisse le quotidien de 100 € ; appliquer donne au Résumé les chiffres
+     du panneau ; fermer ne change rien ; saisie et curseur d'accord.
+   - Retiré : Projet, Mois, « Dépenser moins » et le verdict Réaliste/Serré/Peu réaliste.
+   - Hors du lot : mode brouillon sur toute l'app ; couleurs de D11.
+8. Contradiction signalée à Baptiste le 15 décembre : `produit.md` § 7 retire « Mettre de côté »
    (remplacé par « Placer »), l'écran et `refonte-ux.md` l'affichent. Renommer est un choix de
    produit, à trancher.
-8. À signaler avant E19 et les couleurs de D11 : D10 (compte courant à gauche, Aujourd'hui à droite)
+9. À signaler avant E19 et les couleurs de D11 : D10 (compte courant à gauche, Aujourd'hui à droite)
    et D11 B (l'épargne des mois passés sur le Résumé) donneraient trois chiffres en tête.
-9. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+10. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 
