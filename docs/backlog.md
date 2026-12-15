@@ -152,6 +152,10 @@ l'écran :
   (le texte de droite de l'en-tête prend toute la largeur, `GlassCommon.kt` 92-94) et la légende
   du graphique est coupée. À vérifier aussi : « 412 € / mois » de Nourriture ne se recalcule pas
   depuis le total (relectures du lot N2) · T6
+- [ ] **E25** (3) « Essayer un plan » ne simule pas vraiment : il retire l'épargne voulue du
+  quotidien et compare à la dépense moyenne, sans recalculer les enveloppes, le reste du mois,
+  Aujourd'hui ni l'épargne de fin de mois comme si le changement était appliqué (usage,
+  2026-12-15). Rejoint l'idée des curseurs liés du simulateur · T4, T5
 - [ ] **L13** (2) Libellés avec « Carte 1567 » : vérifier que l'avis de Claude, qui annonce
   « aucun numéro », les retire bien avant l'envoi.
 
