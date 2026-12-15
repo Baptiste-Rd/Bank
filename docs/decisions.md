@@ -19,6 +19,21 @@ tu veux nuancer.
 - Comment le vérifier : la tâche ou la mesure qui dira si le choix était bon.
 ```
 
+## D10 · Quel grand chiffre à gauche du Résumé ?
+
+- État : prise le 2026-12-15 : option A
+- Pourquoi maintenant : E19. À l'usage, Baptiste prend « Reste du mois » pour une épargne et ne
+  comprend pas son calcul.
+- Option A, le compte courant en grand : le solde du compte courant devient le grand chiffre de
+  gauche, le reste du mois passe en petit dessous et se dit calculé ; « Aujourd'hui » reste le
+  grand chiffre de droite (D3) · on lit ce qu'on a et ce qui restera · le solde contient l'argent
+  déjà promis aux charges et à l'épargne, ce que la mention « calculé » et la fenêtre doivent dire.
+- Option B, garder « Reste du mois » en grand avec une mention de ce qu'il est · rien ne bouge ·
+  la confusion reste possible.
+- Recommandation de Claude : B. Choix de Baptiste : A, « on verra bien les deux ».
+- Pour le mois en cours, le solde affiché est le dernier connu (banque ou saisie), avec sa date.
+- Comment le vérifier : Baptiste lit son solde, puis ce qui restera à dépenser, sans hésiter.
+
 ## D9 · Où placer le total dans le détail d'une enveloppe du mois ?
 
 - État : prise le 2026-12-01 : option A
