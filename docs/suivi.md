@@ -9,9 +9,10 @@ compris. Ce qu'il reste à faire est dans `docs/backlog.md`, les décisions de p
 
 ## Où en est l'app
 
-- `main` = lot L2 (« Aujourd'hui »), 3 décembre 2026, en attente de la recette de Baptiste, comme
-  les lots B1 (`build-266`) et N1 (`build-278`). Base de données v20 (inchangée). CI verte :
-  270 tests du domaine ; relectures logique, naïve et UX passées (deux tours chacune au plus).
+- `main` = lot S1 (simulateur d'enveloppes), `build-305`, 15 décembre 2026, en attente de la
+  recette de Baptiste, comme les lots B1, N1, L2 et N2. Base de données v20 (inchangée). CI verte :
+  274 tests du domaine, 73 tests sur l'appareil ; relectures logique, naïve et UX passées (deux
+  tours au plus).
 - Rien en attente de fusion : aucune branche `feature/...` n'a de contenu absent de `main`
   (vérifié le 11 novembre ; le seul commit propre à `feature/schema-v7`, les schémas publiés avec
   les captures, est déjà dans `screenshots.yml`). Leur suppression est demandée.
@@ -197,7 +198,9 @@ Suite (point de départ d'une nouvelle conversation) :
    Développement sur `feature/lot-s1`, fusionné dans `build-303` ; la relecture naïve de l'app a
    échoué sur T5 (épargne hors de l'écran, panneau qui couvre tout à 200 %, « Épargne prévue par
    mois » confondue avec l'« Épargne prévue » d'Épargne) : épargne en tête, panneau limité à 40 %
-   de l'écran, libellé « Épargne au rythme habituel ».
+   de l'écran, libellé « Épargne au rythme habituel ». Livré dans `build-305`, relecture naïve
+   réussie au second tour, 73 tests sur l'appareil verts (dont le critère de la fiche). En attente
+   de la recette de Baptiste ; E25 reste ouvert jusque-là.
    - Preuve : usage du 15 décembre, « Essayer un plan » ne recalcule pas le mois.
    - Tâches : T4, T5.
    - Ce qui change : les enveloppes par famille (sans les sommes mises à part, au montant fixé),
@@ -234,7 +237,10 @@ Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog
 - Épargne : `readOnly` et les branches « Mis de côté » d'un mois passé ne servent plus (l'onglet est
   toujours sur le mois en cours) : code mort, relevé au lot N2.
 - Lot S1 : un objectif d'épargne daté se modifie dans le simulateur, mais son montant se
-  recalcule dès le mois suivant ; l'Historique dit « Plan appliqué » sans nommer les enveloppes.
+  recalcule dès le mois suivant ; l'Historique dit « Plan appliqué » sans nommer les enveloppes ;
+  à 200 %, le bas du panneau défile sans le signaler (verdict et boutons sous le pli) ; l'épargne
+  au rythme habituel (854 € dans la démo) et l'épargne prévue de fin de mois d'Épargne (620 €)
+  sont deux nombres voisins à expliquer.
 - Rattrapages acceptés avant build-202 : gardent l'ancienne répartition (décision notée dans le doc).
 
 Tri du lot N1 (1er décembre) : les captures, la lecture vocale et la démo du lot B1 sont réglées
