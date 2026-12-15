@@ -130,7 +130,7 @@ sealed interface OpenDialog {
     data class AccountEdit(val line: HoldingLine?) : OpenDialog
 
     /** Essayer un plan (projet, épargne) sur le plan du mois, sans rien changer. */
-    data class TryPlan(val name: String = "", val project: Money? = null) : OpenDialog
+    data object TryPlan : OpenDialog
 
     /** Tri assisté par Claude ; [demoReply] ouvre directement la validation (captures). */
     data class AssistedSort(val demoReply: String? = null) : OpenDialog
@@ -546,26 +546,17 @@ fun AppDialogs(
                 onDismiss = ::close,
             )
         }
-        is OpenDialog.TryPlan -> {
+        OpenDialog.TryPlan -> {
             val history by viewModel.dailySpendingHistory.collectAsStateWithLifecycle()
-            val board = dashboard
-            val loaded = history
-            if (board != null && loaded != null) {
+            val data by viewModel.todayData.collectAsStateWithLifecycle()
+            val loaded = data
+            if (loaded != null) {
                 PlanSimulatorSheet(
-                    dashboard = board,
-                    history = loaded,
-                    initialName = current.name,
-                    initialProject = current.project,
-                    savingsEditable = envelopes.count { it.type == fr.baptiste.bank.domain.model.EnvelopeType.SAVINGS } == 1,
-                    onApply = { name, project, months, savings, reductions ->
-                        viewModel.applyPlan(name, project, months, savings, reductions)
-                        controller.notify(
-                            when {
-                                project.isPositive && name.isNotBlank() -> "${name.trim()} : achat prévu créé."
-                                reductions.isNotEmpty() -> "Enveloppes réduites pour $months mois."
-                                else -> "Épargne mensuelle mise à jour."
-                            },
-                        )
+                    data = loaded,
+                    history = history.orEmpty(),
+                    onApply = { amounts, added ->
+                        viewModel.applyTrial(amounts, added)
+                        controller.notify("Plan appliqué.")
                         close()
                     },
                     onDismiss = ::close,

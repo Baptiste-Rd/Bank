@@ -211,8 +211,11 @@ class BudgetViewModel(private val repository: BudgetRepository) : ViewModel() {
     val dailySpendingHistory: StateFlow<List<fr.baptiste.bank.domain.budget.MonthDailySpending>?> =
         repository.dailySpendingHistory().asState(null)
 
-    fun applyPlan(name: String, project: Money, months: Int, monthlySavings: Money?, reductions: Map<Long, Money> = emptyMap()) =
-        perform { repository.applyPlan(name, project, months, monthlySavings, reductions) }
+    /** Données du tableau du jour, pour le simulateur d'enveloppes. */
+    val todayData: StateFlow<fr.baptiste.bank.domain.budget.BudgetData?> = repository.todayData().asState(null)
+
+    /** Applique un essai du simulateur : un seul changement, un seul « Annuler ». */
+    fun applyTrial(amounts: Map<Long, Money>, added: List<Envelope>) = perform { repository.applyTrial(amounts, added) }
 
     /** Dépenses qui reviennent chaque mois (abonnements, forfaits). */
     val recurringExpenses: StateFlow<List<fr.baptiste.bank.domain.budget.RecurringExpense>> =

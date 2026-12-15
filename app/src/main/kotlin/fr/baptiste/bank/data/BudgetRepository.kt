@@ -1713,56 +1713,37 @@ class BudgetRepository(
         }
     }
 
+    /** Les données du tableau du jour, pour le simulateur d'enveloppes (lot S1). */
+    fun todayData(today: LocalDate = LocalDate.now()): Flow<fr.baptiste.bank.domain.budget.BudgetData> =
+        budgetData(listOf(today)).flowOn(kotlinx.coroutines.Dispatchers.Default)
+
     /**
-     * Applique un plan essayé : le projet devient un achat prévu (s'il y en a un), et l'épargne
-     * mensuelle change si elle tient dans une seule enveloppe d'épargne.
+     * Applique un essai du simulateur en un seul changement de l'historique (un seul « Annuler »).
+     * [amounts] : parts propres, comme le simulateur les montre ; un parent reçoit en plus ce que ses
+     * enfants couvrent, une fois ceux-ci enregistrés. [added] : nouvelles enveloppes.
      */
-    suspend fun applyPlan(
-        name: String,
-        project: Money,
-        months: Int,
-        monthlySavings: Money?,
-        reductions: Map<Long, Money> = emptyMap(),
-    ) = batched("Plan appliqué : $name") { database.withTransaction {
+    suspend fun applyTrial(amounts: Map<Long, Money>, added: List<Envelope>) = batched("Plan appliqué") { database.withTransaction {
         val today = LocalDate.now()
-        // Réductions : un montant plus bas pour chacune des périodes du projet, pas pour toujours.
-        if (reductions.isNotEmpty()) {
-            // Les périodes réduites : l'historique garde celles d'avant.
-            reductions.keys.forEach { record("", envelopeState(it)) }
-            val byId = activeEnvelopes().associateBy { it.id }
-            val allocationDao = database.allocationDao()
-            val coverage = fr.baptiste.bank.domain.budget.childrenAmounts(allEnvelopes(), groupNodes(), YearMonth.from(today), trackingStart(today).first())
-            for ((id, cut) in reductions) {
-                val envelope = byId[id] ?: continue
-                val periods = (0 until months.coerceAtLeast(1)).map { offset ->
-                    envelope.periodContaining(YearMonth.from(today).plusMonths(offset.toLong()).atDay(15))
-                }.distinctBy { it.key }
-                for (period in periods) {
-                    val stored = envelope.periods.firstOrNull { it.key == period.key }
-                    allocationDao.delete(id, period.key)
-                    val amount = (envelope.amountIn(period) - cut).let { if (it.isNegative) Money.ZERO else it }
-                    allocationDao.insert(
-                        AllocationEntity(
-                            envelopeId = id,
-                            periodKey = period.key,
-                            amountCents = amount.cents,
-                            startDate = period.start,
-                            endDate = period.endInclusive,
-                            coveredCents = stored?.covered?.cents ?: coverage[id]?.cents ?: 0,
-                        ),
-                    )
-                }
-            }
-            syncCoverage(today)
+        val all = allEnvelopes()
+        val ids = all.map { it.id }.toSet()
+        val parents = all.mapNotNull { it.parentId }.filter { it in ids }.toSet()
+        val (parentChanges, otherChanges) = amounts.entries.partition { it.key in parents }
+        for ((id, own) in otherChanges) {
+            val envelope = all.firstOrNull { it.id == id } ?: continue
+            record("", envelopeState(id))
+            saveEnvelopeUnrecorded(envelope.copy(amount = own))
         }
-        if (project.isPositive && name.isNotBlank()) {
-            saveEnvelope(fr.baptiste.bank.domain.budget.plannedPurchase(name.trim(), project, YearMonth.from(today).plusMonths(months.coerceAtLeast(1) - 1L), today))
-        }
-        if (monthlySavings != null) {
-            val savings = activeEnvelopes().filter { it.type == EnvelopeType.SAVINGS }
-            savings.singleOrNull()?.let { envelope ->
-                saveEnvelope(envelope.copy(amount = monthlySavings, frequency = fr.baptiste.bank.domain.period.Frequency.MONTHLY))
+        if (parentChanges.isNotEmpty()) {
+            val covered = fr.baptiste.bank.domain.budget.childrenAmounts(allEnvelopes(), groupNodes(), YearMonth.from(today), trackingStart(today).first())
+            for ((id, own) in parentChanges) {
+                val envelope = allEnvelopes().firstOrNull { it.id == id } ?: continue
+                record("", envelopeState(id))
+                saveEnvelopeUnrecorded(envelope.copy(amount = own + (covered[id] ?: Money.ZERO)))
             }
+        }
+        for (envelope in added) {
+            val id = saveEnvelopeUnrecorded(envelope.copy(id = 0))
+            record("", JournalPayload(envelopesCreated = listOf(id)))
         }
     } }
 

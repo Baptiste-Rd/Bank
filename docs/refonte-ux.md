@@ -23,7 +23,7 @@ Onglets, dans l'ordre : **Résumé** (où j'en suis ce mois ?), **Budget** (où 
   Dernières dépenses (trois) ; Rythme du mois (et, dessous, l'écart à la même date du mois précédent).
 - Résumé d'un mois terminé : ce qu'il a coûté, son bilan d'épargne, le chemin vers le détail.
 - Analyse, Année, « Par catégorie » : le total, la moyenne et l'écart au budget, sans mini courbe (E22).
-- Épargne : épargne prévue, « Mettre de côté » et « Essayer un plan » côte à côte (E21) ; Objectifs (« Répartir » partage une fois ce qui
+- Épargne : épargne prévue, « Mettre de côté » et « Essayer un plan » côte à côte (E21). « Essayer un plan » (D12) : les enveloppes par famille, curseur et saisie, « Nouvelle enveloppe » ; en bas, épargne voulue, épargne prévue par mois, budget du quotidien, Aujourd'hui et une phrase « Tu t'en sors » ou « Il manque X € par mois » ; « Tout annuler », « Appliquer » (un seul Annuler) ; Objectifs (« Répartir » partage une fois ce qui
   est déjà sur les livrets, « Ranger » place ensuite ce qui y a été viré) ; Mes comptes (livrets et
   placements) ; Mis de côté ; Achats prévus (« Ajouter ») ; Mois par mois.
 - L'arbre : une enveloppe ou une catégorie peut en contenir d'autres. Budget montre l'arbre et les

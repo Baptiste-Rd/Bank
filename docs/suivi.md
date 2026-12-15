@@ -194,7 +194,11 @@ Suite (point de départ d'une nouvelle conversation) :
 7. Lot S1 (vrai simulateur, E25, D12), fiche validée par Baptiste le 15 décembre, curseurs
    indépendants (recommandation acceptée). Prototype cliquable publié le 15 décembre
    (https://claude.ai/artifact/9rQWusi21oNtFK9DLjji9w), relecture naïve réussie au second tour sur
-   T5. Il attend le test de Baptiste. Le prototype change le panneau des résultats prévu par la
+   T5. Testé et validé par Baptiste le 15 décembre (« ça m'a l'air bien »), panneau compris.
+   Développement sur `feature/lot-s1`. Écarts au prototype : « Nouvelle enveloppe » propose
+   Épargne, Charges fixes et Au quotidien (une dépense rare demande une date, hors du lot) ;
+   l'épargne prévue s'appelle « Épargne prévue par mois » (l'onglet Épargne a déjà une « Épargne
+   prévue » de fin de mois, autre nombre : I1). Il attendait le test de Baptiste. Le prototype change le panneau des résultats prévu par la
    fiche : épargne voulue, épargne prévue au rythme habituel, budget du quotidien, Aujourd'hui, et
    une phrase verte ou rouge (« Tu t'en sors », « Il manque X € par mois »). Le reste du mois sort
    du panneau. À faire valider par Baptiste avec le prototype.

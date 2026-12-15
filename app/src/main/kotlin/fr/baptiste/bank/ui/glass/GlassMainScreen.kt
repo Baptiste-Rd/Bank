@@ -370,7 +370,7 @@ fun GlassMainScreen(
                             )
                         },
                         yearSavings = yearOverviewForSavings?.takeIf { it.year == LocalDate.now().year }?.savings,
-                        onTryPlan = { controller.dialog = OpenDialog.TryPlan() },
+                        onTryPlan = { controller.dialog = OpenDialog.TryPlan },
                     )
                     Tab.OPERATIONS -> if (spendingView == SpendingTabView.ANALYSIS) {
                         val monthYearSpending by viewModel.monthYearSpending.collectAsStateWithLifecycle()

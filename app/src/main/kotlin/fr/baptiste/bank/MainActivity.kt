@@ -60,7 +60,7 @@ class MainActivity : ComponentActivity() {
             // Fiche d'une provision annuelle de la démo (Vacances), avec sa proposition de rattrapage.
             "PROVISION" -> OpenDialog.NamedEnvelope("Vacances") { OpenDialog.EnvelopeDetail(it) }
             // Simulateur, avec le projet de l'exemple : 2 000 € en 3 mois.
-            "PLAN" -> OpenDialog.TryPlan("Voyage", Money.euros(2000))
+            "PLAN" -> OpenDialog.TryPlan
             // Mettre de côté sur l'épargne de la démo : la réserve est proposée en premier.
             "PLACE" -> OpenDialog.PlaceSavings(true)
             "LUMP" -> OpenDialog.NamedEnvelope("Week-end à Lisbonne") { OpenDialog.EnvelopeDetail(it) }

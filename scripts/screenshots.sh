@@ -201,6 +201,7 @@ shot_budget glass-texte-200-depenses --es tab OPERATIONS
 shot_budget glass-texte-200-epargne --es tab SAVINGS
 shot_budget glass-texte-200-budget --es tab BUDGET
 shot_budget glass-texte-200-analyse-annee --es tab OPERATIONS --es budgetView YEAR --es spendingView ANALYSIS
+shot_budget glass-texte-200-essayer-un-plan --es tab BUDGET --es dialog PLAN
 shot_budget glass-texte-200-detail-enveloppe --es tab OPERATIONS --ei monthsBack 1 --es detail Courses
 shot_budget glass-texte-200-budget-repartition --es tab BUDGET --ez info true
 shot_budget glass-texte-200-reste-detail --es tab HOME --ez info true

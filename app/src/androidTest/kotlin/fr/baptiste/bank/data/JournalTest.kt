@@ -691,4 +691,29 @@ class JournalTest {
     /** Nom de la mère de la catégorie [name]. */
     private suspend fun parentOf(name: String): String? =
         database.categoryDao().byName(name)?.parentId?.let { database.envelopeDao().byId(it)?.name }
+
+    /** Lot S1 : un essai du simulateur appliqué (un montant changé, une enveloppe ajoutée) s'annule d'un coup. */
+    @Test
+    fun undoingAnAppliedTrialRestoresAmountsAndRemovesTheNewEnvelope() = runBlocking {
+        val coursesId = repository.saveEnvelope(envelope("Courses", 300))
+        val retraite = Envelope(
+            id = 0,
+            name = "Retraite",
+            type = EnvelopeType.SAVINGS,
+            frequency = EnvelopeType.SAVINGS.defaultFrequency,
+            amount = Money.euros(100),
+            status = EnvelopeType.SAVINGS.defaultStatus,
+        )
+        repository.applyTrial(mapOf(coursesId to Money.euros(250)), listOf(retraite))
+        val applied = repository.envelopes.first()
+        assertEquals(Money.euros(250), applied.first { it.id == coursesId }.amount)
+        assertTrue(applied.any { it.name == "Retraite" })
+
+        val entry = lastEntry()
+        assertEquals("Plan appliqué", entry.label)
+        repository.undo(entry.id)
+        val undone = repository.envelopes.first()
+        assertEquals(Money.euros(300), undone.first { it.id == coursesId }.amount)
+        assertTrue(undone.none { it.name == "Retraite" })
+    }
 }
