@@ -191,7 +191,9 @@ Suite (point de départ d'une nouvelle conversation) :
      courbe en face des catégories.
    - Retiré : le bouton texte du bas d'Épargne, la mini courbe et son code.
    - Hors du lot : E20, E23, les couleurs de D11.
-7. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
+7. À signaler avant E19 et les couleurs de D11 : D10 (compte courant à gauche, Aujourd'hui à droite)
+   et D11 B (l'épargne des mois passés sur le Résumé) donneraient trois chiffres en tête.
+8. Ordre décidé par Baptiste le 2 décembre : L2 (« Aujourd'hui ») passe avant F2, car F2 oblige
    à désinstaller et à restaurer une sauvegarde, et la recette de F1 n'est pas faite. F7 passe
    après F2. Ensuite : F2 (dès la recette de F1 réussie), F7, F3.
 
@@ -202,6 +204,8 @@ Le lot 9 (revue du tri par Claude) est gelé, voir « Idées » de `docs/backlog
 - Lot B1 : une puce d'épargne avec une prévision sous 10 € (centimes gardés) s'arrondit encore à
   l'euro ; la somme des lignes du plan, arrondies une à une, peut s'écarter de 1 € du salaire
   affiché.
+- Épargne : `readOnly` et les branches « Mis de côté » d'un mois passé ne servent plus (l'onglet est
+  toujours sur le mois en cours) : code mort, relevé au lot N2.
 - Rattrapages acceptés avant build-202 : gardent l'ancienne répartition (décision notée dans le doc).
 
 Tri du lot N1 (1er décembre) : les captures, la lecture vocale et la démo du lot B1 sont réglées

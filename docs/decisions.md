@@ -33,6 +33,7 @@ tu veux nuancer.
   (vert pour l'épargne, neutre pour les dépenses, rouge pour le déficit) s'appliquent partout ;
   « Aujourd'hui » garde sa place · peu de rupture · deux questions coexistent à l'écran.
 - Recommandation de Claude : B, pour commencer ; revoir A après quelques semaines d'usage.
+- Comment le vérifier : Baptiste voit d'abord ce qu'il a épargné, et le rouge ne marque qu'un déficit.
 - Suite : les couleurs (vert épargne, neutre dépenses, rouge déficit) et l'épargne des mois passés
   sur le Résumé feront un lot, revu avec E19 puisqu'ils touchent le même écran.
 
