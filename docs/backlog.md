@@ -135,6 +135,11 @@ l'écran :
   la démo vide), une catégorie dépliée à 0 € (sous le pli), l'arbre du formulaire ouvert, le trait
   avant/après, le champ « Nouvelle catégorie », le message long d'une enveloppe posée dans une
   enveloppe.
+- [ ] **E19** (3) Résumé : Baptiste ne comprend pas comment est calculé le grand chiffre « Reste du
+  mois » et le prend pour une épargne (usage, 2026-12-15). Sa fenêtre « D'où vient le reste du
+  mois » est trop longue et trop chargée en texte. Piste de Baptiste : le compte courant en grand,
+  le reste du mois en petit dessous, présenté comme un chiffre calculé ; fenêtre en tableau court
+  avec une note de bas de page. À trancher contre `produit.md` § 1 et D3 · T1
 - [ ] **L13** (2) Libellés avec « Carte 1567 » : vérifier que l'avis de Claude, qui annonce
   « aucun numéro », les retire bien avant l'envoi.
 
